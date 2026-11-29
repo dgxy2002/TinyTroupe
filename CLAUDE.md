@@ -193,6 +193,48 @@ cutoffs, costs; section 9 sources every government fact). Dated record of every 
   six feed speakers, Indonesians included, withdrawn a week later over workers' jobs) and Malaysia's government openly
   rebuking Indonesia (real Malaysia was restrained); run 4 fully unanimous. Pending offers: judge v3 scoring the seven
   dimensions directly (about $3-4 for five runs), a no-interaction control, more runs.
+- **News research and ground truth v2 (2026-11-28/29; user: research articles for a more realistic society with new
+  agents and roles):** another LLM wrote 33 notes in `research_news_sources/` (summaries, links; untracked). I fetched
+  every link once with plain requests (no paywall bypass) into `research_news_sources/_fulltext/` (gitignored, copyrighted
+  text; `index.csv` gives each link's result: 112 usable, 7 Jakarta Post teasers, 19 blocked or empty, 2 added later)
+  and read all texts in full. Notes updated (access fields, corrections, "Checked against the full texts" sections;
+  backup only in the scratchpad), timeline/overview/README extended, combined file rebuilt. Corrections: Malaysian march
+  to Parliament 7 Oct (not Nov); Singapore PSI passed 200 on 14 Oct (peak not 9 Oct); China-embassy protest unverified.
+  **Ground truth v2:** `research_questions/haze_ground_truth_v2_public.csv` (123 rows = 54 v1 + 69 new) and
+  `_v2_government.csv` (101 = 42 v1 + 59 new, first Brunei rows), built by `tools/build_haze_ground_truth_v2.py`,
+  summary `haze_ground_truth_v2.md`; codes match the stage coder plus a hand-coded `anger_1to5` (post hoc). v1 files
+  untouched (judge v2 uses them); using v2 needs a new judge version and rescoring all runs, reported as post hoc. New
+  real moves found: Indonesian police chief suspecting neighbours (19 Oct), electricity sales questioned (26 Oct), LNG
+  re-export claim (29 Oct), pilgrims advised not to transit Singapore (by 3 Nov), Malaysia blaming farmers (21 Oct) and
+  citing "slight strain" with Singapore; public: SG petition (PM.Haze), MY MPs on compensation and a formal complaint,
+  ID lawsuits and mutual aid. The notes still miss the Malaysian boycott (in v1 rows).
+- **HS7 / HS7A built 2026-11-29, not run (user: "ok build it"; design note section 17):** 24 agents, six roles per
+  country (parent, business owner, civil society, political voice, online voice, government), balanced regardless of
+  ground truth; Andreas dropped; Brunei group added; memory window 80; per-round minimum (reminder after an earlier
+  silent turn, one retry); HS7A adds free-form ACT (no list of types; one per turn; government acts become news next
+  round), via TinyTroupe's faculty hook so the template file is untouched. Scoring: coder `--rubric v4` (DOES lines),
+  judge `--version v3` (every output labelled said/thought/did, ground truth v2, + cooperation/conflict dims, Brunei
+  government), plus judge v2 for comparability. HS1-HS6 hashes unchanged, 246 tests pass. Pilot plan: one run each of
+  HS7 and HS7A, full timeline, about $22-24 each with scoring ($45-50 total); awaiting the user's go-ahead.
+- **HS7A pilot run 2026-11-29 (`outputs/society-hs7a-pilot1`, read in full; $19.83 run + $6.96 scoring = $26.79, estimate
+  $22-24; design note section 18):** 9 acts only (most action told in talk); per-round minimum: 13 retries, all still
+  silent. Judge v3 people 4.27 vs control 3.48 (p = 0.096), governments 4.10 vs 3.88 (p = 0.48). Judge v2 vs HS6: people
+  4.32 vs 3.26 (HS6 3.54 vs 2.46), Act 0.41 (0.20) but control rose too, so the real-minus-control gap is unchanged;
+  governments lost their stage advantage (3.74 vs 3.64). Report tool `tools/haze_judge_report.py --passes <a> <b> ...`
+  (overall, by country, by news stage, each country by news stage, stage x country; refuses to mix judge versions;
+  reproduces HS6 published values). HS7A full reports: `report_by_stage_country.md` in each `-a` judge folder.
+  HS7 (no acts) not run. **Brunei people (2026-11-30):** no Bruneian public reaction exists in English or Malay
+  sources (12 searches, 8 pages read; only agency notices, schools, a stargazers' post), so, at the user's request,
+  judge mode `--version v3 --brunei-pooled` (version `haze-similarity-v3-bn-pooled`, never pooled with country scores)
+  scores Brunei's citizens against the pooled MY/ID/SG public rows of the same stage. It measures how far simulated
+  Bruneians react like the region's publics, not real Bruneians; the user labels it as a control. HS7A
+  (`outputs/haze-similarity-v3bn-hs7a-pilot1-a/-b`, $0.82, passes agree 78%, report in `-a/report.md`): overall 3.69 vs
+  wrong stage 2.88 (6 higher, 0 lower, 2 tied of 8, p = 0.031); Feel 0.52, Blame 0.52, Others 0.28, Act 0.34; peak
+  stage 4 (6.0), low stages 7-8 (2.0: Bruneians calm and grateful while the region's publics were hostile).
+  **HS7A summary for the user:** `research_questions/haze_hs7a_results_summary.md` (2026-11-30, hand-written from the
+  judge v3 and Brunei-pooled reports): people and government dimensions in one table, no overall 0-10 rows, real-stage
+  values only, columns by round pair (R1-2 ... R15-16), Simulated / Real / How they compare for overall and by
+  country (quotes checked against the transcript), appendix of what was injected each round.
 - **Tools and engine notes:** stage coder `tools/haze_stage_coder.py`, rubric `haze-stage-coding-v3` (v2 checked on
   the four-citizen pilots: two passes agree on anger 92%, stance 93%; v3 only rewords the opening for governments and
   channels; a pass once dropped one agent's code). `research_questions/society/` is separate from the 4-agent engine,

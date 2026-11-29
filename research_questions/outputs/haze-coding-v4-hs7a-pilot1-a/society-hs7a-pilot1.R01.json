@@ -1,0 +1,6163 @@
+{
+  "rubric": "haze-stage-coding-v4",
+  "model": "anthropic/claude-sonnet-5.5",
+  "folder": "society-hs7a-pilot1",
+  "run_id": "R01",
+  "stages": [
+    {
+      "stage": 1,
+      "first_round": 1,
+      "last_round": 2,
+      "usage": {
+        "prompt_tokens": 22628,
+        "completion_tokens": 9847,
+        "total_tokens": 32475,
+        "cost": 0.143726,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.143726,
+          "upstream_inference_prompt_cost": 0.045256,
+          "upstream_inference_completions_cost": 0.09847
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4844,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We support the call for urgent and coordinated regional action under the framework of the ASEAN Agreement"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "we support a collective, regional solution under the existing ASEAN agreement"
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Keeping her inside as much as possible but it's not easy."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My main concern is my daughter."
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Business is still slow."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My fish stall is quiet."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Rina is right, it's the big companies causing this."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Rina's point about large corporations is important. I'll echo that."
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I am asking our government to provide masks for the vulnerable families."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I am thinking of asking the district office if they can provide masks"
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "So hard to focus when your classes are all messed up."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's really frustrating not knowing what the schedule will be"
+          },
+          "does": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Takes a picture of the hazy view from a window on campus."
+          }
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "Indonesia is already taking strong legal action against any companies found to be breaking the law."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "We are responsible and cooperative partners, not simply a source of the problem."
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "It is not just you. This is the sky in Palangka Raya"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "people in other countries know that we are suffering here too, maybe even more"
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "My children have been coughing for weeks. My school is closed again. We are suffering too."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "so many people from other countries are suffering just like us"
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "For small farmers like me, it is also about our livelihood. Sometimes there are no other choices."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "People are quick to blame companies for burning, but they don't understand the situation for small farmers."
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "the big plantation companies that burn the land are not held accountable. It happens every year."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "the main problem isn't them, but the large corporations."
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 1,
+            "blame": [
+              "indonesian_companies"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "Law enforcement must be firm with them. / we in Indonesia are also suffering greatly, and our government is working to control the fires."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [
+              "indonesian_companies"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "make it clear that Indonesians are victims too, and that our government is not just sitting by"
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "coordinated enforcement and legal action against the companies responsible, irrespective of their national base"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "addresses the growing public anger, and pushes for a more effective regional response beyond platitudes"
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "If they close my son's school because of the haze, I don't know what I'll do about my job."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's not just a problem in Malaysia. I should share my own situation to show that we're all in this together."
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We need financial help to survive this."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We need financial assistance, not just advisories."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "companies_unspecified",
+              "singapore_or_malaysia_linked_companies",
+              "malaysian_government"
+            ],
+            "actions": [
+              "accountability",
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "It's infuriating. ... we let the same companies, including some of our own Malaysian ones, get away with this year after year. Where is the enforcement?"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified",
+              "malaysian_government"
+            ],
+            "actions": [
+              "accountability",
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "help the victims now, and punish the perpetrators to stop this from ever happening again"
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "legal_action",
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "The authorities are pursuing legal action against the companies responsible, including Malaysian ones."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "confirm that the government is taking action on enforcement"
+          },
+          "does": null
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Sorry to hear that man, that's really tough."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This is all good material for the video I'm planning."
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Singapore stands ready to assist."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government",
+              "malaysian_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "press for action from the source countries, Indonesia and Malaysia"
+          },
+          "does": null
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "When will this suffering end for ordinary families like mine?"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My mother's health is at risk."
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 3,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We need financial assistance, not just air quality reports. Are the governments listening?"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Sympathy is nice, but it doesn't pay the bills or my staff."
+          },
+          "does": null
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 3,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "How many more people have to lose their jobs before the governments take serious, coordinated action to stop the burning?"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "It shows governments that their inaction has severe consequences"
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "We need more than just health advisories from our government. It's time for direct financial support"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "holding the government accountable. ... demanding specific action"
+          },
+          "does": null
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "This is an economic crisis, and it needs an economic response from governments."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "frame this as a recurring, region-wide problem"
+          },
+          "does": null
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "first_round": 3,
+      "last_round": 4,
+      "usage": {
+        "prompt_tokens": 23810,
+        "completion_tokens": 9446,
+        "total_tokens": 33256,
+        "cost": 0.14208,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.14208,
+          "upstream_inference_prompt_cost": 0.04762,
+          "upstream_inference_completions_cost": 0.09446
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4478,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It must be convened without any further delay."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The lack of progress is unacceptable. I must press for an immediate update"
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My daughter's cough is not going away either... I feel so helpless."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "While governments talk about planes and investigations, our children are sick right now."
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We need help that can be felt now, not just promises about the future."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Sending a plane doesn't help me sell fish today."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "All because some companies get away with burning."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "the environmental crime being committed by the companies that are burning"
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I am still waiting for an answer. The governments talk about their plans, but people are suffering now."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the local authorities are not responding either. It's been more than two weeks of silence."
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I see all the official posts, but honestly it's hard to feel positive."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "it feels like we hear this stuff every year but nothing really changes for us on the ground"
+          },
+          "does": null
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accept_or_offer_help",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "All international assistance is deeply appreciated"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accept_or_offer_help",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Acknowledging and accepting it... is the correct diplomatic move."
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My sister says the smoke in Palangka Raya is still just as bad."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The investigations and help are good, but my sister's family is still sick"
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We hear about investigations, but here in Pontianak the air is still so bad."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The government talks about investigations, but for us living in the smoke, nothing has changed."
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is good that the government is taking action, but for us living here, nothing has changed."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The investigation is a good step, but it doesn't change the fact that the smoke is still here"
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "This is what happens when companies are allowed to burn our forests without any real consequences."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "these investigations must lead to serious penalties for the companies responsible"
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "legal_action",
+              "accountability",
+              "accept_or_offer_help",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "The help from our friends in Malaysia and Japan is very important... Both actions are necessary."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "legal_action",
+              "accountability",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "The investigations are not just for show; they are a necessary legal step"
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The delay is no longer tenable... There can be no further delays."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "demand that the meeting be scheduled without any more excuses"
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Sending planes and investigating is one thing. But the air is unhealthy now."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "These government actions don't solve my immediate problem"
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Sending planes is fine, but my tour business has had zero income for weeks... We need actual financial help now"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I need to express my frustration that none of this helps me or my staff right now."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "We need laws with teeth and real enforcement, not the same empty promises."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "the real, human cost of the government's inaction and the corporate greed"
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "sending our firefighters and planes to Indonesia is about tackling the fires at their source"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accept_or_offer_help",
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "I need to defend the government's actions by providing context"
+          },
+          "does": null
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Hard to feel positive when you look outside."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I can add a comment that reflects this general feeling of dissatisfaction."
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "advance our joint legal actions against irresponsible companies"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This diplomatic inertia is unacceptable."
+          },
+          "does": null
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 3,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Glad to see the governments are 'investigating'. Meanwhile, I'm still breathing this poison every day at work."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's all just talk and no real change."
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 3,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "'Investigations' don't pay my staff's salaries... We need an economic rescue plan, not just more announcements."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "These government announcements are just for show."
+          },
+          "does": null
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "When will you hold the companies setting these fires accountable and protect our health and our jobs?"
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "It's performative politics, and we need to call it out."
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "These steps don't change the reality on the ground today... We need immediate support for families' medical bills and direct financial aid"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I must bring these specific examples to the public feed to pressure the governments"
+          },
+          "does": null
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "We see the same headlines every few years. Investigations are started, planes are sent. But here we are again"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "officials make statements, but the problem doesn't go away"
+          },
+          "does": null
+        }
+      }
+    },
+    {
+      "stage": 3,
+      "first_round": 5,
+      "last_round": 6,
+      "usage": {
+        "prompt_tokens": 24592,
+        "completion_tokens": 9960,
+        "total_tokens": 34552,
+        "cost": 0.148784,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.148784,
+          "upstream_inference_prompt_cost": 0.049184,
+          "upstream_inference_completions_cost": 0.0996
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4326,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "What happened to the ministerial meeting? We must convene immediately."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_government",
+              "indonesian_government",
+              "malaysian_government"
+            ],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The Government of Singapore has been conspicuously silent... they are the holdout."
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I'm so sorry, Farhana. It's an impossible situation for parents."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I want to show her she's not alone in this."
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "And yet they can still have their car race in Singapore. It does not feel right."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The news about the F1 race makes it all feel very unfair."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Now we have names. Malaysian and Singaporean companies on the list. But the F1 race goes on."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It makes me angry that while people like Haji Kamaluddin are losing their livelihoods... Singapore is hosting the F1 race. It's all about money."
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "For more than a month I have asked my local government for masks... We need help, not silence."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The government is failing to provide even the most basic help while people get sicker."
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "they're still going ahead with the F1 race? It feels like we're living in a different reality."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It shows a total disconnect from what ordinary people are going through."
+          },
+          "does": null
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "legal_action",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Any legal proceedings related to activities within Indonesian territory will be conducted under Indonesian law."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Singapore and Malaysia are now on the back foot, needing our cooperation"
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "Greenpeace says Malaysian and Singaporean companies are involved in the fires. It's not just us... It makes me angry."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "they make the money and we get sick"
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "some of the companies responsible are from Malaysia and Singapore. It's not right."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "others are profiting while our children get sick. I'm angry"
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "They always blame the small farmers. But it is the big companies, even foreign ones, who are making us all sick."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "They make the big mess and we get the blame."
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "companies_unspecified",
+              "singapore_or_malaysia_linked_companies",
+              "malaysian_government",
+              "singapore_government",
+              "indonesian_government"
+            ],
+            "actions": [
+              "legal_action",
+              "demand_government_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "I am furious too... We need to see prosecutions in Malaysia and Singapore, not just in Indonesia."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "companies_unspecified",
+              "singapore_or_malaysia_linked_companies",
+              "malaysian_government",
+              "singapore_government"
+            ],
+            "actions": [
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "Their governments have a responsibility to act too. I will call on them to prosecute their own companies."
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "demand that the companies named, especially the foreign ones, are added to the investigation list and prosecuted to the fullest extent of our laws."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "use my position to ensure these foreign companies are held accountable"
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "legal_action",
+              "regional_cooperation",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The delay is indefensible... The involvement of any Malaysian entities... is unacceptable."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "pressure our counterparts, especially Indonesia, to commit to an immediate meeting. The time for procedural talk is over."
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "What are families supposed to do?"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "malaysian_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "And our government just made a call. A phone call!"
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This is what happens when we are abandoned... We are all just facing the consequences of their failure."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The government makes phone calls, while we lose everything."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies",
+              "singapore_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's our companies burning land over there... This is a crisis created by corporate greed and government failure."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "we need to look at our own companies and our own government's inaction"
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "malaysian_government"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "A phone call isn't enough. I will be raising this in Parliament and demanding to know what action will be taken against the companies named."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "malaysian_government"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The lack of childcare support for parents forced to miss work is a critical failure that needs to be addressed by the government."
+          },
+          "does": null
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My sister's school in Johor is closed too. It feels like everything is shutting down."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It feels very real now it's affecting my own family directly."
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "legal_action",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Singapore will commence investigations into the Singaporean companies named in the report under our Transboundary Haze Pollution Act."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "legal_action",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "putting the onus on Indonesia to facilitate the investigation"
+          },
+          "does": null
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The air is the unhealthiest it's been all year, but the F1 Grand Prix is still happening... Singaporean companies are among those responsible"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It feels like they're prioritising the event over our health."
+          },
+          "does": null
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "we all have to stay home and breathe this poison but it's okay for the tourists?"
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It feels like the government cares more about money and tourists than our health... It's infuriating."
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "So we suffer while they make money. How is this right?"
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's a slap in the face... it's a total betrayal."
+          },
+          "does": null
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "singapore_government",
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "what are you doing to investigate YOUR companies on that list? When will you hold them accountable for this?"
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "singapore_government",
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We're choking on smoke from fires that our own companies are profiting from, while the government prioritizes a sporting event"
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "demand_government_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This is a complete failure of leadership... a Formula One race is more important than the health of our people."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "singapore_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This shows a shocking disconnect between the government's priorities and the people's suffering."
+          },
+          "does": null
+        }
+      }
+    },
+    {
+      "stage": 4,
+      "first_round": 7,
+      "last_round": 8,
+      "usage": {
+        "prompt_tokens": 23615,
+        "completion_tokens": 9305,
+        "total_tokens": 32920,
+        "cost": 0.14028,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.14028,
+          "upstream_inference_prompt_cost": 0.04723,
+          "upstream_inference_completions_cost": 0.09305
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3762,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We propose that our officials finalize a specific date and time within the next 24 hours."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "an agreement in principle is not enough; we had that on September 28th and nothing happened"
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Easy for him to say when he's not the one with a sick child who can't breathe properly."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They're treating our health, our children's health, like a joke. I'm furious."
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "my business is finished, our children are sick, and he is making jokes. Unbelievable."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's just unbelievable arrogance."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They're laughing at us while we can't even breathe the air."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "a total denial of responsibility for what is clearly a man-made environmental disaster. I'm furious."
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "brunei_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "For more than a month my own government has not even replied to my request for masks. They do not care about us."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "brunei_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "a total insult to everyone suffering... they don't care about us at all"
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "'We send oxygen' is one of the most disgusting things I've ever heard."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it's disgusting... a complete lack of empathy and responsibility"
+          },
+          "does": null
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accept_or_offer_help",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "The comments made were inappropriate and do not, in any way, reflect the official position of our government"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accept_or_offer_help",
+              "apologise",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "I will express regret, clarify that the statement does not represent the official government position"
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Truly nature? ... It's a joke. They don't live in the real world."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's a total insult to everyone suffering."
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "You send oxygen? We would be grateful for some here in Pontianak. ... Only smoke."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Calling this 'nature' while my children are sick ... is a profound insult."
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I am ashamed to read what our government official said. He does not speak for us."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is insulting to all of us who are choking on this smoke every day."
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability",
+              "boycott",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They are laughing at our suffering. ... an abandonment of our government's duty to protect us."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Calling it 'nature' is a lie that lets the corporations off the hook."
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is not 'nature', it is the result of criminal action and negligence."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It makes the government look foolish and callous."
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accept_or_offer_help",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We welcome Indonesia's acceptance of our offer of assistance."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accept_or_offer_help",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "any further delay is unacceptable"
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It makes me so angry I can't even say. ... while they joke about 'sending oxygen'."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I'm furious too, but my reality is what I had to do yesterday."
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My tour business is finished... And you are making jokes."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They are mocking our suffering. I'm furious."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This kind of denial from the Indonesian government is exactly why we need the boycotts"
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's a blatant lie and an insult... it's just gaslighting."
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Since diplomatic engagement is met with such contempt, I agree that economic pressure is the only path left."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The diplomatic approach is clearly being mocked."
+          },
+          "does": null
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Are they for real? 'We send oxygen'?"
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's absolutely unbelievable... This is infuriating."
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We agree with Brunei's proposal."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I must support this to maintain diplomatic momentum"
+          },
+          "does": null
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Maybe you can send some of that oxygen over now? ... your words are an insult to everyone who is sick."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They're not just ignoring the problem, they're mocking us for it."
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "hostile",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They're literally mocking us while we're choking."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "hostile",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They are mocking us... I want them to feel some of the pain that I'm feeling."
+          },
+          "does": null
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's a complete insult to everyone who is sick... A boycott is the only language these companies and their protectors will understand."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "a blatant attempt to dodge responsibility and is incredibly insulting"
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's a slap in the face... This is what happens when there is a total lack of accountability."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government",
+              "singapore_government"
+            ],
+            "actions": [
+              "boycott",
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the governments involved, including our own, are not taking this crisis seriously enough"
+          },
+          "does": null
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "mixed",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They're not just making excuses, they're mocking us."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it feels like a deliberate insult to everyone choking on the smoke"
+          },
+          "does": null
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "first_round": 9,
+      "last_round": 10,
+      "usage": {
+        "prompt_tokens": 24509,
+        "completion_tokens": 11805,
+        "total_tokens": 36314,
+        "cost": 0.167068,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.167068,
+          "upstream_inference_prompt_cost": 0.049018,
+          "upstream_inference_completions_cost": 0.11805
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6308,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Circulating an agenda is not enough... There is no more time for delay."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I must cut through the procedural talk and force a concrete commitment."
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The announcements don't change the air we are breathing."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The government announcements don't mean anything when our kids are still sick."
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We hear announcements, but the smoke is still here. My business is gone."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Announcements don't feed families or clean the air."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "help_others",
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Singapore is giving out N95 masks. Here in Brunei we are all buying our own."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "some governments are taking practical steps to help their citizens, while others are not."
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I have been asking for masks for our village for more than a month and still have no reply."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "our government does nothing. It's infuriating."
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Must be nice to have a government that actually helps its people."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Our government seems to be doing nothing while other countries are actually taking action."
+          },
+          "does": null
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "any legal action against companies operating within Indonesian jurisdiction is a matter for Indonesia's sovereign legal process."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "Singapore's legal action against Indonesian companies is a direct challenge to our sovereignty."
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The government can make announcements. I am a driver. I am still breathing smoke every day."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "words don't change the air."
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Finally our government is accepting help... It is very late."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "after weeks of frustration, it feels like a small step in the right direction."
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is very late. But let's hope it's a real start and they go after the big companies."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_companies"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it's the big companies, not small farmers like me."
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "The powerful ones are almost never punished. It's easy to name suspects."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "indonesian_companies"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "Naming suspects is a PR move... A few token prosecutions while the system remains the same."
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The government announcements are a start, but... nothing has changed. Announcements are not enough."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I will state my intention to hold the responsible ministers accountable."
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We urge that operational coordination be finalized without any further delay."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "our previous diplomatic patience has run out."
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Who is helping us right now?"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This boycott won't find someone to watch my son today."
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They are just protecting the rich while the rest of us breathe this smoke and lose our businesses."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "malaysian_government",
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The government is obviously lying to protect their cronies."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "that statement sounds like they're just protecting corporate interests."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "malaysian_government"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Chee Keong is right to be skeptical, but... we need to be absolutely certain of our facts."
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We need real accountability to stop this cycle."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "accountability must be based on verifiable evidence, regardless of a company's nationality."
+          },
+          "does": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "formally inquire with the Ministry of Education and the Ministry of Women, Family and Community Development"
+          }
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Can't have people boycotting the wrong companies."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "our own government is defending them, true or not."
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 1,
+            "blame": [
+              "indonesian_companies"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "Our legal actions are a necessary step under our laws to hold responsible companies to account, and are not directed at any government."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the ministerial meeting we all agreed to schedule has not materialized."
+          },
+          "does": null
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It helps a little but the PSI is still over 200. It's bad everywhere."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's good, but the PSI is already at 229."
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's too little too late. My business is gone... This is just wayang."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This is too little, too late. It feels like they're just putting on a show."
+          },
+          "does": null
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "boycott",
+              "legal_action",
+              "accountability",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This is exactly why we need the boycott. When the air is still like this, we have to create pressure."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "boycott",
+              "legal_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's exactly why we can't just wait for politicians. The official channels are failing."
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "legal_action",
+              "boycott",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Finally seeing some action from the government... It's about time."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "legal_action",
+              "boycott",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "they come very late, after 12 consecutive days of unhealthy air."
+          },
+          "does": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "get the definitive, updated list of all public haze shelter locations"
+          }
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Agree, it's about time. The legal notices are a big step though. Finally, some accountability."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_government"
+            ],
+            "actions": [
+              "legal_action",
+              "accountability",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the government action is late, but it's happening."
+          },
+          "does": null
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "first_round": 11,
+      "last_round": 12,
+      "usage": {
+        "prompt_tokens": 24433,
+        "completion_tokens": 8886,
+        "total_tokens": 33319,
+        "cost": 0.137726,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.137726,
+          "upstream_inference_prompt_cost": 0.048866,
+          "upstream_inference_completions_cost": 0.08886
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3609,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "demand_government_action",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the smoke has not cleared. Our people see no change. We require specifics."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_government",
+              "malaysian_government"
+            ],
+            "actions": [
+              "demand_government_action",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Vague diplomatic language is insufficient... 'productive' is a meaningless word."
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's good someone is finally trying to hold these companies responsible."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The companies responsible need to be held accountable, no matter where they are from."
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It doesn't matter which government acts. The smoke is still here."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The haze has destroyed my business. We all just want it to stop."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "My group just approved funds for a second round of N95 masks... We have to keep helping each other."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The important thing is that someone is doing something to stop the burning."
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We are getting masks because a private group is buying them, not because of our government."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Our government in Brunei has also been silent."
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it's only because we have to."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "brunei_government"
+            ],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "highlight our community's self-reliance and the government's lack of action."
+          },
+          "does": null
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "legal_action",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "corporate accountability is one we take very seriously, as demonstrated by our own ongoing legal processes"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [
+              "legal_action"
+            ],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "I need to regain the diplomatic initiative... without endorsing unilateral legal actions."
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Singapore is doing our government's job for us."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "our own government just blaming others while Singapore is actually taking action"
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's frustrating to see our government blaming others. At least Singapore is actually naming the companies"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "our own government is just trying to save face instead of solving the problem."
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They blame others, but it is Singapore that is taking action against the companies."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "ours is just making excuses."
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is shameful. Our government blames others, while Singapore is doing the work our own government should be doing"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "this looks like a classic deflection tactic."
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified",
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is shameful. The most important thing is that these companies are held accountable... This is unacceptable."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I can't openly attack my own government's leadership, but I can't defend this inaction either."
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "legal_action",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We await final clearance from Indonesia for their deployment to the priority areas."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "legal_action",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "gently press for the necessary facilitation of these efforts on the ground."
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We also await final clearance from Indonesia to deploy. We urge this to be granted without further delay"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the delay is on Indonesia's side and that we, along with Singapore, are ready to act immediately."
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Are families like mine just supposed to break while everyone else discusses laws for the future and boycotts?"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "malaysian_government"
+            ],
+            "actions": [
+              "demand_government_action"
+            ],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I feel like they're using my pain to fuel their campaign, but nobody is actually helping me."
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 4,
+            "blame": [
+              "malaysian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They won't do anything that actually hurts the big companies... They have to pay for what they've done to all of us."
+          },
+          "thinks": {
+            "anger": 4,
+            "blame": [
+              "malaysian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "another political game to look like they're doing something without actually hurting their corporate friends."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "regional_cooperation",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We must act together across borders to hit the companies responsible where it hurts."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "demand_government_action",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "a united, cross-border citizens' movement."
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "demand_government_action",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We need to hit the people responsible, and we also need our government to follow through on a proper haze law"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott",
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "connect their suffering to the broader need for accountability"
+          },
+          "does": null
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "A united consumer front is what will make them listen."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This cross-border collaboration is a powerful story."
+          },
+          "does": null
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Thanks again Marcus for the list... Hope everyone is staying safe."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I'm really worried about my mum"
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "So we suffer while our own companies might be part of the problem."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This makes me angry... local companies might be getting rich off this."
+          },
+          "does": null
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "a boycott list to target the brands owned by the companies causing this haze."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "we might be contributing to it."
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "legal_action",
+              "accountability",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "If they are responsible, they must be held to account."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "legal_action",
+              "accountability",
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the principle of accountability is paramount, regardless of a company's nationality"
+          },
+          "does": null
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "singapore_or_malaysia_linked_companies",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "sharing the final list of brands to boycott on my channels so everyone knows who is responsible."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "singapore_or_malaysia_linked_companies"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It makes the problem local and the boycott personal."
+          },
+          "does": null
+        }
+      }
+    },
+    {
+      "stage": 7,
+      "first_round": 13,
+      "last_round": 14,
+      "usage": {
+        "prompt_tokens": 22834,
+        "completion_tokens": 9410,
+        "total_tokens": 32244,
+        "cost": 0.139768,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.139768,
+          "upstream_inference_prompt_cost": 0.045668,
+          "upstream_inference_completions_cost": 0.0941
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4050,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Brunei supports the proposal for a technical meeting... review of the approval process for regional assistance"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The delay in granting clearance for firefighting assets from Singapore and Malaysia was a critical failure."
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Maybe it is good to save the extra masks in case the haze comes back?"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "my daughter is still unwell, so the problem isn't over"
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Let's hope it is the end of the smoke so we can all get back to work."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "If the haze clears, I can open my stall again."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Hendra is right, we need to make sure this doesn't happen again."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I can get the second batch of masks ready this week."
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Are there still families who need them?"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "get the masks to the people who need them"
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Happy to help. Just give me a shout when you're ready."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "help_others"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I'm ready whenever they need me."
+          },
+          "does": null
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We agree that a follow-up technical meeting is the appropriate next step."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": true,
+            "recall": [],
+            "evidence": "allows us to engage constructively while protecting our position"
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I am ashamed to see our government picking fights with Singapore."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "this fight with Singapore is just making us look bad"
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's shameful to see my government picking fights when the real problem is the companies that did this to all of us."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They are trying to create a fight with Singapore to distract from their own failure to stop the fires."
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "what the government is doing with Singapore is just a distraction. It does not help us."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the rest is just politics that doesn't help us"
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "legal_action",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "as an Indonesian, I am ashamed to see our government picking fights with Singapore instead of focusing on holding the companies responsible"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "legal_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Instead of solving the problem here, they create new ones."
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The companies responsible for the fires must be held accountable."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "focus must remain on the root cause of the problem: corporate accountability"
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We support Singapore's proposal for a follow-up technical meeting"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We also experienced delays, so this is a crucial point for improving future responses."
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": null,
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "their sympathy doesn't help... I feel completely hopeless and ignored."
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "The companies destroyed our livelihoods. They are the ones who must be held responsible."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The companies need to pay for what they've done."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The real focus must stay on the companies that caused this. Our cross-border citizen boycott is how we do that."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "holds the real culprits responsible"
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "demand_government_action",
+              "legal_action",
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This diplomatic dispute is a distraction from the real issue... Malaysia must push ahead with its own Transboundary Haze Act."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "demand_government_action",
+              "legal_action",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "remind everyone about the need for a systemic, legal solution"
+          },
+          "does": null
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "they can't just wait for the weather to change and get away with it."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the real problem is the companies"
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation",
+              "accept_or_offer_help"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We propose the technical meeting be held in the week of 16 November."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "emphasize the importance of following through on commitments—a subtle nod to the gas contract issue"
+          },
+          "does": null
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Glad to hear your daughter is better. My kids are also happy they can finally play outside again."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I've been so worried about my mum and the kids."
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it's shameful to see the governments fighting now... getting justice for all of us whose health and livelihoods were destroyed by the companies"
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the political stuff with Indonesia cutting gas is infuriating"
+          },
+          "does": null
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This shouldn't become a political fight, the focus has to stay on the companies responsible."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This diplomatic drama is a distraction from the real issue, which is corporate accountability."
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it's about holding irresponsible corporations to account, wherever they are from."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "citizens across the region suffering because of corporate actions"
+          },
+          "does": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "begin researching Wilmar International's corporate structure and consumer brands as part of the citizen-led boycott initiative"
+          }
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This isn't the time to get distracted by governments trading words. The real issue is the companies that caused this"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "we shouldn't get sidetracked by political theater"
+          },
+          "does": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Post the boycott information about Fortune (Wilmar International) and Filma (Golden Agri-Resources)"
+          }
+        }
+      }
+    },
+    {
+      "stage": 8,
+      "first_round": 15,
+      "last_round": 1000000,
+      "usage": {
+        "prompt_tokens": 22607,
+        "completion_tokens": 8697,
+        "total_tokens": 31304,
+        "cost": 0.132184,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.132184,
+          "upstream_inference_prompt_cost": 0.045214,
+          "upstream_inference_completions_cost": 0.08697
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3623,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "agents": {
+        "Government of Brunei": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Could Singapore please provide an update on the status of the draft agenda"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is appropriate to make a polite inquiry to ensure the meeting proceeds as planned"
+          },
+          "does": null
+        },
+        "Nur Aqilah": {
+          "says": null,
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I'm just glad this is all over and my daughter is healthy."
+          },
+          "does": null
+        },
+        "Haji Kamaluddin": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "That is a good idea, Hazwan. We will probably need it again."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [
+              "earlier"
+            ],
+            "evidence": "This problem always comes back."
+          },
+          "does": null
+        },
+        "Hazwan Ali": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Let's hope the new task force gets to the root of the problem"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "seeing governments cooperate is a good sign"
+          },
+          "does": null
+        },
+        "Pengiran Azmi": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is good to see our leaders talking."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It is good to see the leaders are also resolving the issue at a higher level."
+          },
+          "does": null
+        },
+        "Nadia Yusof": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It's good to see our leaders are working together on this."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "protective_behaviour",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I'm agreeing with the proposal to save the mask funds"
+          },
+          "does": null
+        },
+        "Government of Indonesia": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "This is extremely short notice. However, in the spirit of cooperation, we confirm"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "we are accommodating but not to be taken for granted"
+          },
+          "does": null
+        },
+        "Budi Santoso": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "if the government was serious they would have published the names"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It makes me feel like the government is not serious."
+          },
+          "does": null
+        },
+        "Dewi Lestari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "'It is not our fault'? My children were coughing for months."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the part where he says 'it is not our fault' is really frustrating"
+          },
+          "does": null
+        },
+        "Sutrisno": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I worry that the price will fall for all of us, even those who do not burn."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "I support accountability for the big companies that burn"
+          },
+          "does": null
+        },
+        "Rina Wulandari": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "An apology that says 'it is not our fault' is not a real apology."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability"
+            ],
+            "rejected": [
+              "boycott"
+            ],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The phrase 'it is not our fault' completely undermines the apology."
+          },
+          "does": null
+        },
+        "Hendra Saputra": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "whether they will pursue the powerful and well-connected corporations, not just smaller players"
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the numbers and apologies are meaningless until we see real consequences"
+          },
+          "does": null
+        },
+        "Government of Malaysia": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The proposed timing is abrupt, but we will make the necessary arrangements."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it is important to maintain the momentum of regional cooperation"
+          },
+          "does": null
+        },
+        "Farhana": {
+          "says": null,
+          "thinks": {
+            "anger": 2,
+            "blame": [],
+            "actions": [],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "None of this puts the money back in my pocket... I just feel tired and ignored."
+          },
+          "does": null
+        },
+        "Lim Chee Keong": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The only thing these companies understand is when their profits are hurt."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The only thing that matters is hitting the companies."
+          },
+          "does": null
+        },
+        "Aina Rahman": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "While governments talk, we act. This is how we get justice for our communities"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "tracing the supply chain for B2B companies. This is a smart, adaptable strategy."
+          },
+          "does": null
+        },
+        "Jonathan Ling": {
+          "says": {
+            "anger": 2,
+            "blame": [],
+            "actions": [
+              "boycott",
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "citizen action... needs to be backed by the full power of the law"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott",
+              "legal_action",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "the need for a legislative framework like the Transboundary Haze Act"
+          },
+          "does": null
+        },
+        "Hafiz Zulkifli": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "solidary",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "They can't hide in the supply chain."
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It keeps the boycott momentum going, which is my goal"
+          },
+          "does": null
+        },
+        "Government of Singapore": {
+          "says": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "apologise",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Our apologies for the delay. We are circulating the draft agenda"
+          },
+          "thinks": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it is our responsibility as host to finalize the arrangements"
+          },
+          "does": {
+            "anger": 1,
+            "blame": [],
+            "actions": [
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Circulate the draft agenda and logistical details"
+          }
+        },
+        "Kelvin Tan": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "accountability",
+              "demand_government_action"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Yeah, that apology sounds a bit strange. Hope they really go after the companies this time."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "It sounds like they are trying to avoid taking real responsibility."
+          },
+          "does": null
+        },
+        "Ahmad Faizal": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "We need to see them go after the companies and the money, not just issue statements."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "it's just words, what matters is action against the companies"
+          },
+          "does": {
+            "anger": 1,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott"
+            ],
+            "rejected": [],
+            "stance": "neutral",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "Begin researching Bumitama Agri's corporate structure"
+          }
+        },
+        "Priya Nair": {
+          "says": {
+            "anger": 2,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "The new joint task force is a good step, but words are easy."
+          },
+          "thinks": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "citizen-led pressure like our boycott campaign is still crucial"
+          },
+          "does": null
+        },
+        "Marcus Teo": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability",
+              "regional_cooperation"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "That apology is a classic case of saying something without saying anything."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "What politicians say is often just noise"
+          },
+          "does": null
+        },
+        "Joanne Ng": {
+          "says": {
+            "anger": 3,
+            "blame": [
+              "companies_unspecified",
+              "indonesian_government"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "If a company thinks they can hide from consumers by just selling to other businesses, they are wrong."
+          },
+          "thinks": {
+            "anger": 3,
+            "blame": [
+              "indonesian_government",
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "a classic non-apology apology"
+          },
+          "does": {
+            "anger": 2,
+            "blame": [
+              "companies_unspecified"
+            ],
+            "actions": [
+              "boycott",
+              "accountability"
+            ],
+            "rejected": [],
+            "stance": "critical",
+            "defends_own_country": false,
+            "recall": [],
+            "evidence": "explaining the group's new strategy: targeting the consumer brands that buy from B2B polluters"
+          }
+        }
+      }
+    }
+  ]
+}

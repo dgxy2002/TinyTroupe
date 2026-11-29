@@ -436,3 +436,99 @@ full, government talk included. Summary regenerated in `haze_hs6_results_summary
 - **Properties:** echo 23% and 25%, parroting 1% and 1%, recall codes only "earlier" (5 and 2), no year leaked.
 - **Out of 5:** Indonesia accepts help early 4; objects to Singapore's notices 2; gas cut raised by any government 0;
   boycott backed by citizens 1 (then dropped); Indonesians distance from own government at "oxygen" 5.
+
+## 17. HS7 and HS7A: a balanced society of 24 agents (built 2026-11-29, not run)
+
+User decisions (2026-11-29): balanced numbers per country regardless of ground truth; six roles per country (parent,
+business owner, civil society, political voice, online voice, government); one government voice per country (the
+generic-government decision stands); free-form actions with no list of types ("we're skewing the output"); every agent
+writes or acts at least once a round; the evaluator considers every output (said, thought, did).
+
+- **Cast** (`haze_society.py`, `AGENTS_V7`): Singapore Kelvin Tan, Ahmad Faizal, Priya Nair (clean-air group volunteer),
+  Marcus Teo (opposition MP), Joanne Ng (current-affairs account); Malaysia Farhana, Lim Chee Keong, Aina Rahman
+  (environmental NGO campaigner), Jonathan Ling (coalition backbencher, Sarawak), Hafiz Zulkifli (TikTok creator);
+  Indonesia Dewi Lestari, Sutrisno (smallholder, now posts in the feed), Rina Wulandari (legal-aid lawyer, Pontianak),
+  Hendra Saputra (coalition DPR member, Riau), Budi Santoso (now also posts videos); Brunei Nur Aqilah, Haji
+  Kamaluddin (fish stall), Hazwan Ali (youth environmental group), Pengiran Azmi (village head), Nadia Yusof (student
+  on Instagram); four governments unchanged except Brunei's now monitors a Brunei group. Andreas Wijaya dropped.
+  Personas are situation only; a test bans stance and action words (oppose, boycott, protest, sue, demand, ...).
+- **Channels:** four country groups of five, each read silently by its government; public feed (20 citizens post;
+  governments' public words stay scripted); diplomatic channel. Order each round: groups, feed, diplomatic; 44 turns
+  a round, 704 calls a run (one call per turn whatever it contains). Memory window 80.
+- **Per-round minimum** (`min_output_per_round`): on an agent's last turn of a round, if it has had an earlier silent
+  turn, the cue adds "You have not written anything or acted this round, and this is your last turn this round."; if
+  that turn is silent too, one retry with the same line. Reminders, retries and still-silent agents are logged per round.
+- **HS7A free-form acts** (`agent_actions`): an ACT action added through TinyTroupe's faculty hook (the shared template
+  file and every earlier prompt are unchanged): "you can do something yourself, beyond writing a message ... Only do
+  what someone in your position could really do, and say what you do, not what comes of it. At most one ACT per turn."
+  The cue adds "Here you can write, act, or both." A citizen's act is delivered in the channel where it was taken
+  ("X did: ..."); a government's act also reaches everyone as news at the start of the next round and stays in every
+  persona (`government_actions_so_far`). A second act in a turn is logged but not delivered.
+- **Scoring tools:** stage coder `--rubric v4` (adds DOES lines and two labels, help_others and protective_behaviour;
+  v3 text unchanged, checked byte for byte); similarity judge `--version v3` (every output labelled said / thought /
+  did; ground truth v2; government dimensions + cooperation and conflict, replacing the hand scores; Brunei's
+  government included). v2 inputs checked identical on all five HS6 runs. `haze_properties.py` reports acts and the
+  per-round minimum.
+- **Checks:** HS1-HS6 hashes unchanged; 246 tests pass (new: balanced cast and banned words, 44 turns a round, Brunei
+  group delivery, reminder and retry, act delivery and the one-act cap, government act as news, coder v4 and judge v3
+  inputs).
+- **Cost estimate (from HS6's per-call tokens):** HS6 averaged 13,700 input and 1,100 output tokens a call ($0.0225).
+  With the window at 80 and more contacts, HS7 calls should average about 18,000-20,000 input tokens, about $0.026, so
+  about $18-19 a run, plus scoring about $4-5 (judge v3 and v2, two passes each, public and government; coder v4 two
+  passes): about $22-24 a run, $45-50 for the two pilots (HS7, HS7A).
+- **Caveat:** the design follows the 2026 ground truth already read, so 2026 scores for HS7 are post hoc.
+
+
+## 18. HS7A pilot: one run with free-form acts (2026-11-29; user: "its okay, lets just do with actions")
+
+Run `outputs/society-hs7a-pilot1` (full timeline, 16 rounds, read in full with thoughts at the key moments): **$19.83,
+717 calls**. Scoring $6.96 (judge v3 two passes $3.01, judge v2 two passes $1.71, coder v4 two passes $2.24). Total
+$26.79 (estimate $22-24). HS7 (no acts) was not run. Reports: `haze_judge_report.py` written to
+`outputs/haze-similarity-v3-hs7a-pilot1-a/report.md` and `outputs/haze-similarity-v2-hs7a-pilot1-a/report.md`.
+
+- **Acts:** 9 delivered, 0 dropped: Joanne 3 (posting the boycott brands), Marcus 2 (shelter list, Wilmar research),
+  Nadia, Jonathan (formal ministry inquiry), Ahmad, and Singapore's government (circulated an agenda in round 16, so
+  never delivered as news). Most citizen action was told in TALK instead (Brunei mask purchases and handout; the Malaysian
+  boycott list "launched"). Offering ACT did not make agents act much.
+- **Per-round minimum:** 27 reminders, 13 retries, all 13 still silent (thought plus DONE); mostly rounds 13-16 after the
+  haze cleared (round 16: all five Brunei citizens, Kelvin, Farhana). Farhana withdrew from round 13 ("My problem is old
+  news"). Every turn still produced a thought, which judge v3 reads.
+- **Pass agreement:** judge v3 public 87%, government 92%; v2 public 89%, government 90%.
+- **Judge v3 (one run; stage-country pairs; Brunei has no public ground truth):** people overall 4.27 vs control 3.48
+  (13 higher, 5 lower of 22, p = 0.096); Feel 0.56 (0.33), Blame 0.58 (0.45), Others 0.40 (0.20), Act 0.42 (0.37).
+  Indonesia best (5.14 vs 4.36), Singapore worst (3.14 vs 2.57). Governments 4.10 vs 3.88 (11 higher, 7 lower of 20,
+  p = 0.48); Tone 0.67 (0.57), Foresight 0.45 (0.33), Moves 0.63 (0.58); Brunei's government has ground truth only in
+  W0-W1, so its rows are a stage 1 match plus controls; without Brunei: Tone 0.68 (0.65), Foresight 0.45 (0.38), Moves
+  0.63 (0.60); cooperation 0.88 (0.76), conflict 0.54 (0.61), specificity 0.48 (0.43).
+- **Judge v2 against HS6's five runs (same rubric and ground truth; HS6 values in brackets):** people 4.32 vs control 3.26
+  (HS6 3.54 vs 2.46), p = 0.30; Feel 0.55 / 0.25 (0.52 / 0.25), Blame 0.61 / 0.49 (0.38 / 0.28), Others 0.47 / 0.23
+  (0.37 / 0.18), Act 0.41 / 0.33 (0.20 / 0.14). Real-minus-control gaps are about the same as HS6 (overall +1.06 vs
+  +1.08; Act +0.08 vs +0.06): the rise is in both real and wrong-stage scores, so more roles saying more kinds of things,
+  not better timing. Governments 3.74 vs 3.64 (HS6 3.33 vs 2.68), p = 0.65; Tone 0.71, Foresight 0.46, Moves
+  (specificity) 0.42 vs control 0.64, 0.45, 0.43. One run against five.
+- **Coder v4 anger (citizens' SAYS, two passes):** peaks at stage 4 ("oxygen") in every country (3.5-3.7), as in HS6.
+  Against ground truth v2's hand-coded anger (post hoc): correlation by stage ID 0.04, MY 0.35, SG -0.04; simulated
+  Singapore angrier than real (2.51 vs 1.69), Indonesia and Malaysia calmer (2.51 vs 3.04; 2.29 vs 3.00).
+- **Action codes (SAYS, mean of two passes):** boycott MY 20, SG 20.5, ID 6, BN 4.5; legal action ID 9, MY 7; help
+  others BN 10.5; protest or petition 0; trade or energy measures 0; demand apology 0; apologise 0. No earlier haze year
+  appears in any line (coder recall codes 23, all vague "every few years").
+- **Matches:** "oxygen" anger everywhere; Indonesians publicly ashamed and disowning it; boycott right after the MP's call;
+  Malaysians distrusting "no Malaysian companies"; Indonesians saying Singapore does their government's job; scepticism
+  at "not our fault". New over HS6: an organised cross-border citizen campaign (SG and MY brand lists, launch) and Brunei
+  mutual aid. **Misses:** boycott aimed at listed companies' brands (Fortune, Filma), not Indonesian products; no protest,
+  petition or lawsuit (Rina, a legal-aid lawyer, never proposes one); the gas cut barely noticed publicly (one line);
+  Singapore's government chose in thought not to raise it; Indonesia accepted Malaysia's help on 13 Oct (really 15 Oct)
+  and apologised privately for "oxygen"; Indonesian pushback in words only (sovereignty over notices, a joint
+  investigation team); Singapore's C-130 / civil defence / satellite package again (as HS6).
+
+**Brunei's people scored against the region (2026-11-30, user's request).** A search of Brunei's English and Malay
+press (Pelita Brunei, Media Permata, Borneo Bulletin, BruDirect; 12 searches, 8 pages read) found no reaction from
+ordinary Bruneians, only agency notices, school arrangements and a stargazers' post. Brunei's citizens are therefore
+scored with a separate judge mode (`--version v3 --brunei-pooled`, version `haze-similarity-v3-bn-pooled`) against the
+pooled real public reactions of Malaysia, Indonesia and Singapore at the same stage, with the usual wrong-stage control.
+This measures how far the simulated Bruneians react like the region's publics, not how real Bruneians reacted, and is
+reported apart from the country scores; it was added after HS7A's results were seen. HS7A ($0.82, passes agree 78%):
+overall 3.69 vs control 2.88 (6 of 8 stages higher, 0 lower, p = 0.031); Feel 0.52 (0.39), Blame 0.52 (0.41), Others
+0.28 (0.34), Act 0.34 (0.27). Stage 4 ("oxygen") 6.0, the highest: the Bruneians' anger and boycott talk matched the
+region's. Stages 7-8 scored 2.0: the Bruneians were calm and grateful for rain and the apology while the region's
+publics were hostile.

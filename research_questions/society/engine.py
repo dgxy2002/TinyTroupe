@@ -111,9 +111,50 @@ class ChannelWorld(TinyWorld):
         # Nobody can open a new line to someone outside their channels.
         return None
 
+    def _handle_actions(self, source: TinyPerson, actions: list):
+        super()._handle_actions(source, actions)
+        for action in actions:
+            if str(action.get("type", "")).upper() == "ACT" and action.get("content"):
+                self._handle_act(source, str(action["content"]))
+
+    def _handle_act(self, source_agent: TinyPerson, content: str) -> None:
+        """HS7A: a free-form action. At most one a turn; shown in the channel where it was taken; a government's act
+        also reaches everyone as news at the start of the next round."""
+
+        if self.current_channel is None:
+            raise RuntimeError("ACT outside a channel turn")
+        accepted = self.acts_this_turn == 0
+        self.acts_this_turn += 1
+        record = {"round": self.current_round, "channel": self.current_channel, "source": source_agent.name,
+                  "target": None, "act": True, "accepted": accepted}
+        if accepted:
+            channel = self.channels[self.current_channel]
+            recipients = self.audience(self.current_channel, source_agent.name)
+            for name in recipients:
+                self.get_agent_by_name(name).socialize(
+                    f"In the {channel['name']}, {source_agent.name} did: {content}", source=source_agent
+                )
+            record["recipients"] = recipients
+            if source_agent.name in self.government_names:
+                self.pending_public_acts.append({"source": source_agent.name, "content": content,
+                                                 "round": self.current_round})
+        self.deliveries.append(record)
+
 
 # Preset fields added after pilot 1; left out of the hash while off, so HS1 keeps the hash pilot 1 recorded.
-_LATER_SWITCHES = ("date_every_round", "governments_post_first", "governments_private_talk")
+_LATER_SWITCHES = (
+    "date_every_round", "governments_post_first", "governments_private_talk", "agent_actions", "min_output_per_round",
+)
+
+# HS7A: the ACT action, free-form. No list of action types and no examples (user, 2026-11-29: a list would skew what
+# agents do). Same wording for citizens and governments.
+ACT_DEFINITION = (
+    "you can do something yourself, beyond writing a message. The content says in a sentence or two what you do. "
+    "Only do what someone in your position could really do, and say what you do, not what comes of it. At most one "
+    "ACT per turn."
+)
+ACT_CUE = " Here you can write, act, or both."
+SILENCE_CUE = " You have not written anything or acted this round, and this is your last turn this round."
 
 
 def preset_sha256(preset: SocietyPreset) -> str:
@@ -213,6 +254,14 @@ def build_world(preset: SocietyPreset) -> tuple[ChannelWorld, dict[str, TinyPers
         person._prompt_template_path = str(SOCIETY_PROMPT_PATH)
         person.include_persona_definitions(_persona(preset, agent))
         person.episodic_memory.lookback_length = preset.memory_lookback
+        if preset.agent_actions:
+            # Added through TinyTroupe's faculty hook ({{{actions_definitions_prompt}}}), so the shared template file
+            # and every earlier preset's prompt stay byte-for-byte the same.
+            from tinytroupe.agent.mental_faculty import CustomMentalFaculty
+
+            person.add_mental_faculty(
+                CustomMentalFaculty("acting", actions_configs={"ACT": {"description": ACT_DEFINITION, "function": None}})
+            )
         people[agent_id] = person
     channels = {
         c.channel_id: {
@@ -232,6 +281,10 @@ def build_world(preset: SocietyPreset) -> tuple[ChannelWorld, dict[str, TinyPers
         broadcast_if_no_target=False,
         channels=channels,
     )
+    # Kept on the world so checkpoints (encode_complete_state copies __dict__) carry them.
+    world.government_names = [a.name for a in preset.agents.values() if a.kind == "government"]
+    world.pending_public_acts = []
+    world.acts_this_turn = 0
     context = [
         "You are taking part in a simulated online society of people and governments in Singapore, Malaysia, "
         "Indonesia and Brunei.",
@@ -271,14 +324,31 @@ def build_world(preset: SocietyPreset) -> tuple[ChannelWorld, dict[str, TinyPers
     return world, people
 
 
-def _turn_cue(world: ChannelWorld, channel_id: str, speaker: str) -> str:
+def _turn_cue(world: ChannelWorld, channel_id: str, speaker: str, extra: str = "") -> str:
     channel = world.channels[channel_id]
     others = world.visible_audience(channel_id, speaker)
     note = f" {channel['cue_note']}" if channel.get("cue_note") else ""
     return (
         f"You are now in the {channel['name']}, {channel['description']}. Who can read what you write here: "
-        f"{', '.join(others)}. Anything you write now is seen only there.{note}"
+        f"{', '.join(others)}. Anything you write now is seen only there.{note}{extra}"
     )
+
+
+def last_turns(order: list[tuple[str, list[str]]]) -> dict[str, str]:
+    """Each agent's last channel in a round (where the per-round minimum is checked)."""
+
+    last = {}
+    for channel_id, speakers in order:
+        for agent_id in speakers:
+            last[agent_id] = channel_id
+    return last
+
+
+def produced_output(popped: list[dict], act_accepted: bool) -> bool:
+    """A turn counts as output if it has a non-empty TALK or an accepted ACT."""
+
+    talked = any(str(a.get("type", "")).upper() == "TALK" and str(a.get("content") or "").strip() for a in popped)
+    return talked or act_accepted
 
 
 def _call_records() -> list[dict]:
@@ -415,28 +485,79 @@ def run_society(
                 {"round": round_number, "turn": 0, "agent": "Environment", "action_index": 0, "type": "OBSERVE",
                  "content": dated, "target": None, "channel": "date"}
             )
-        for channel_id, speakers in channel_order(preset, round_number, after_cutoff):
-            for agent_id in speakers:
-                person = people[agent_id]
-                world.current_channel = channel_id
-                person.socialize(_turn_cue(world, channel_id, person.name), source=world)
-                generated = person.act(return_actions=True)
-                popped = person.pop_latest_actions()
-                world._handle_actions(person, popped)
-                world.current_channel = None
-                turn += 1
-                actions.append({"round": round_number, "channel": channel_id, "agent": person.name, "generated": generated})
-                for index, action in enumerate(popped, start=1):
-                    events.append(
-                        {"round": round_number, "turn": turn, "agent": person.name, "action_index": index,
-                         "type": str(action.get("type", "UNKNOWN")).upper(),
+        # HS7A: governments' acts from the previous round reach everyone as news, and stay in every persona.
+        government_acts: list[str] = []
+        for act in getattr(world, "pending_public_acts", []):
+            text = f"{act['source']}: {act['content']}"
+            for person in people.values():
+                person.socialize(f"News of a government action: {text}", source=world)
+                person.include_persona_definitions({"government_actions_so_far": {f"round {act['round']}": text}})
+            government_acts.append(text)
+            events.append(
+                {"round": round_number, "turn": 0, "agent": act["source"], "action_index": 0, "type": "OBSERVE",
+                 "content": text, "target": None, "channel": "government_action"}
+            )
+        world.pending_public_acts = []
+        order = channel_order(preset, round_number, after_cutoff)
+        final_channel = last_turns(order)
+        has_output: set[str] = set()
+        had_turn: set[str] = set()
+        reminded, retried, silent = [], [], []
+
+        def take_turn(agent_id: str, channel_id: str, extra: str, retry: bool) -> bool:
+            nonlocal turn
+            person = people[agent_id]
+            world.current_channel = channel_id
+            world.acts_this_turn = 0
+            person.socialize(_turn_cue(world, channel_id, person.name, extra), source=world)
+            generated = person.act(return_actions=True)
+            popped = person.pop_latest_actions()
+            world._handle_actions(person, popped)
+            act_accepted = world.acts_this_turn > 0
+            world.current_channel = None
+            turn += 1
+            actions.append({"round": round_number, "channel": channel_id, "agent": person.name, "generated": generated,
+                            **({"retry": True} if retry else {})})
+            acts_seen = 0
+            for index, action in enumerate(popped, start=1):
+                kind = str(action.get("type", "UNKNOWN")).upper()
+                event = {"round": round_number, "turn": turn, "agent": person.name, "action_index": index, "type": kind,
                          "content": str(action.get("content") or ""), "target": action.get("target"),
                          "channel": channel_id}
-                    )
+                if kind == "ACT":
+                    acts_seen += 1
+                    event["accepted"] = acts_seen == 1 and bool(event["content"])
+                if retry:
+                    event["retry"] = True
+                events.append(event)
+            return produced_output(popped, act_accepted)
+
+        for channel_id, speakers in order:
+            for agent_id in speakers:
+                extra = ACT_CUE if preset.agent_actions else ""
+                check = preset.min_output_per_round and final_channel[agent_id] == channel_id
+                # Reminder only after an earlier silent turn this round (governments have a single turn a round).
+                if check and agent_id in had_turn and agent_id not in has_output:
+                    reminded.append(agent_id)
+                    first_extra = extra + SILENCE_CUE
+                else:
+                    first_extra = extra
+                had_turn.add(agent_id)
+                if take_turn(agent_id, channel_id, first_extra, retry=False):
+                    has_output.add(agent_id)
+                elif check and agent_id not in has_output:
+                    retried.append(agent_id)
+                    if take_turn(agent_id, channel_id, extra + SILENCE_CUE, retry=True):
+                        has_output.add(agent_id)
+                    else:
+                        silent.append(agent_id)
         round_records.append(
             {"round": round_number, "after_cutoff": after_cutoff, "news": news, "posts": posted,
              "wall_time_ms": round((time.perf_counter() - round_start) * 1000, 3),
-             "call_start": call_start, "call_end": len(_call_records())}
+             "call_start": call_start, "call_end": len(_call_records()),
+             **({"government_acts": government_acts} if preset.agent_actions else {}),
+             **({"reminded": reminded, "retried": retried, "silent_after_retry": silent}
+                if preset.min_output_per_round else {})}
         )
         state = {
             **expected,
@@ -532,17 +653,21 @@ def transcript_markdown(transcript: dict, world: ChannelWorld) -> str:
         current = None
         for e in by_round[round_number]:
             if e["type"] == "OBSERVE":
-                label = "Date" if e.get("channel") == "date" else "News"
+                label = {"date": "Date", "government_action": "Government action (news)"}.get(e.get("channel"), "News")
                 lines += ["", f"**{label}:** {e['content']}"]
                 continue
             if e["type"] == "POST":
                 lines += [f"- **{e['agent']}** (real statement, scripted): {e['content']}"]
                 continue
-            if e["type"] != "TALK":
+            if e["type"] not in ("TALK", "ACT"):
                 continue
             if e["channel"] != current:
                 current = e["channel"]
                 lines += ["", f"### {world.channels[current]['name']}", ""]
+            if e["type"] == "ACT":
+                dropped = "" if e.get("accepted", True) else " (not delivered: one act per turn)"
+                lines.append(f"- **{e['agent']}** *did:* {e['content']}{dropped}")
+                continue
             to = f" (to {e['target']})" if e.get("target") else ""
             lines.append(f"- **{e['agent']}**{to}: {e['content']}")
     return "\n".join(lines) + "\n"

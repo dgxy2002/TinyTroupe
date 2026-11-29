@@ -80,6 +80,12 @@ class SocietyPreset:
     # HS6 (user, 2026-11-26): governments also talk in the private diplomatic channel before the cutoff (their public
     # words stay scripted), and each government is told its own scripted posts so it knows what it said publicly.
     governments_private_talk: bool = False
+    # HS7 (user, 2026-11-29): agents may also ACT (free-form, no list of action types; at most one a turn; a citizen's act
+    # is shown in the channel where it was taken, a government's act reaches everyone as news the next round), and
+    # every agent writes or acts at least once a round (on its last turn of the round it is reminded if it has not,
+    # with one retry). Both off in HS1-HS6 and then left out of the preset hash.
+    agent_actions: bool = False
+    min_output_per_round: bool = False
     style: str = (
         "Plain and conversational, the way people write in an online group or feed: short messages, "
         "in English."
@@ -578,3 +584,262 @@ HAZE_SOCIETY_V6 = SocietyPreset(
 )
 
 SOCIETY_PRESETS[HAZE_SOCIETY_V6.preset_id] = HAZE_SOCIETY_V6
+
+
+# ---- HS7: a balanced society of 24 agents (user, 2026-11-29) ----
+# Six roles in every country, whatever the ground truth: parent, business owner, civil society, political voice,
+# online voice, government. Existing agents keep their facts; Andreas Wijaya (ID4) is dropped; Sutrisno now posts in
+# the public feed; Budi gains that he posts on social media. Every country has a private group of its five people,
+# read silently by its government (Brunei's group is new). Personas are situation only (job, organisation, party,
+# seat, household, language, faith); nothing says what to think or do about the haze, and political voices are never
+# told to oppose anyone. Political voices: Singapore opposition MP; Malaysia government-coalition backbencher from
+# Sarawak; Indonesia coalition member of the House of Representatives for Riau (nearly every party is in the
+# coalition); Brunei village head (no elected parliament). Memory window 80 (about 23-26 messages reach each agent a
+# round). HS7 is talk only; HS7A adds free-form actions.
+SETTING_V7 = SETTING_V3.replace(
+    "a private group for each of Singapore, Malaysia and Indonesia",
+    "a private group for each of Singapore, Malaysia, Indonesia and Brunei",
+)
+assert SETTING_V7 != SETTING_V3
+
+
+def _in_group_and_feed(country: str) -> str:
+    return f"You are in the {country} group and you read and post in the public regional feed."
+
+
+_V7_NEW = {
+    # ---- Singapore ----
+    "SG3": SocietyAgent(
+        "SG3", "Priya Nair", "Singapore", "citizen", "Singaporean, volunteers with a clean-air campaign group",
+        "Do your part for clean air in the region.",
+        "You work as a research assistant at a university and volunteer in your free time with a small Singapore "
+        "group that campaigns for clean air in the region; it has a few hundred members and a social media page. "
+        "You live with your parents in Toa Payoh. " + _in_group_and_feed("Singapore"),
+        "Sees members of your group sharing PSI readings.",
+        "You are a Singaporean citizen of Indian descent and grew up in Toa Payoh. You speak Tamil and English at "
+        "home. You are Hindu.",
+        29,
+    ),
+    "SG4": SocietyAgent(
+        "SG4", "Marcus Teo", "Singapore", "citizen", "Singaporean, an opposition Member of Parliament",
+        "Look after your constituents through the haze.",
+        "You are a Member of Parliament from an opposition party, elected for a constituency in the east of "
+        "Singapore; you are not in the government. You hold weekly sessions where residents bring you their "
+        "problems, you can ask ministers questions in Parliament and make speeches there, and you post on social "
+        "media. Many of your constituents are elderly or work outdoors. You live in Tampines with your wife and your "
+        "son. " + _in_group_and_feed("Singapore"),
+        "Sees messages from residents about the haze waiting after this week's session.",
+        "You are a Singaporean citizen of Chinese descent and grew up in Bedok. You speak English and Mandarin at "
+        "home. You are Christian.",
+        45,
+    ),
+    "SG5": SocietyAgent(
+        "SG5", "Joanne Ng", "Singapore", "citizen", "Singaporean, runs a popular social media account on current affairs",
+        "Keep your followers informed about what matters to them.",
+        "You run a social media account about Singapore current affairs with about 200,000 followers; posts that "
+        "many people share bring in sponsorship income. You also work part-time in marketing. You live in Punggol "
+        "with your husband. " + _in_group_and_feed("Singapore"),
+        "Sees your followers posting photos of a grey skyline.",
+        "You are a Singaporean citizen of Chinese descent and grew up in Ang Mo Kio. You speak English and Mandarin "
+        "at home. You have no religion.",
+        33,
+    ),
+    # ---- Malaysia ----
+    "MY3": SocietyAgent(
+        "MY3", "Aina Rahman", "Malaysia", "citizen", "Malaysian, a campaigner at an environmental NGO in Kuala Lumpur",
+        "Do your part for clean air for Malaysians and for people living near the fires.",
+        "You work full-time as a campaigner for an environmental non-governmental organisation in Kuala Lumpur with "
+        "about twenty staff; the work includes research, public campaigns and meeting officials and Members of "
+        "Parliament. Some Malaysian palm-oil groups have plantations in Indonesia. Malaysia has no law like "
+        "Singapore's Transboundary Haze Pollution Act. You live in Petaling Jaya and share a flat with a friend. "
+        + _in_group_and_feed("Malaysia"),
+        "Sees colleagues comparing air-quality readings across Malaysia.",
+        "You are a Malaysian citizen, Malay, and grew up in Kuala Lumpur. You speak Malay and English at home. You "
+        "are Muslim.",
+        31,
+    ),
+    "MY4": SocietyAgent(
+        "MY4", "Jonathan Ling", "Malaysia", "citizen",
+        "Malaysian, a Member of Parliament for a Sarawak constituency in the governing coalition",
+        "Look after your constituents through the haze.",
+        "You are a Member of Parliament for a constituency near Kuching, Sarawak, from a party in the governing "
+        "coalition; you are not a minister. Sarawak shares a border with Kalimantan, and your constituency has had "
+        "very unhealthy air since August. You can ask ministers questions in Parliament and make speeches there, and "
+        "you post on social media. You live in Kuching with your wife and three children. "
+        + _in_group_and_feed("Malaysia"),
+        "Sees messages from constituents about schools closed by the haze.",
+        "You are a Malaysian citizen of Chinese descent and grew up in Sibu, Sarawak. You speak Mandarin, Malay and "
+        "English. You are Christian.",
+        48,
+    ),
+    "MY5": SocietyAgent(
+        "MY5", "Hafiz Zulkifli", "Malaysia", "citizen", "Malaysian, makes videos for social media in Johor Bahru",
+        "Keep your audience watching and your income coming in.",
+        "You make short comedy and current-affairs videos for TikTok and Instagram with about 300,000 followers; "
+        "brand deals are most of your income. You live in Johor Bahru with your parents and your younger sister. "
+        + _in_group_and_feed("Malaysia"),
+        "Sees the comments on your latest video asking about the haze.",
+        "You are a Malaysian citizen, Malay, and grew up in Johor Bahru. You speak Malay and English at home. You "
+        "are Muslim.",
+        26,
+    ),
+    # ---- Indonesia ----
+    "ID5": SocietyAgent(
+        "ID5", "Rina Wulandari", "Indonesia", "citizen", "Indonesian, a lawyer at a legal aid institute in Pontianak",
+        "Do your part for people in West Kalimantan affected by the smoke.",
+        "You are a lawyer at a legal aid institute in Pontianak, West Kalimantan, that gives free legal help to poor "
+        "communities, including in land and environmental cases. Pontianak has had thick smoke for weeks. You live "
+        "with your husband and your young daughter. " + _in_group_and_feed("Indonesia"),
+        "Sees the institute's office filled with smoke haze this morning.",
+        "You are an Indonesian citizen, Dayak, and grew up in Sanggau, West Kalimantan. You speak Indonesian and "
+        "Dayak at home. You are Catholic.",
+        34,
+    ),
+    "ID6": SocietyAgent(
+        "ID6", "Hendra Saputra", "Indonesia", "citizen",
+        "Indonesian, a member of the House of Representatives for Riau",
+        "Look after the people of your province through the haze.",
+        "You are a member of the House of Representatives (DPR) for Riau, from a party in the governing coalition, "
+        "which includes nearly every party. You sit on the commission that oversees environment and forestry. Riau "
+        "has peat fires most dry seasons, and many voters work in palm oil or in pulp and paper. You can question "
+        "ministers, make public statements and post on social media. You divide your time between Jakarta and "
+        "Pekanbaru, where your family lives. " + _in_group_and_feed("Indonesia"),
+        "Sees a message from your office in Pekanbaru about the smoke there.",
+        "You are an Indonesian citizen, Malay, and grew up in Pekanbaru, Riau. You speak Indonesian and Riau Malay "
+        "at home. You are Muslim.",
+        50,
+    ),
+    # ---- Brunei ----
+    "BN2": SocietyAgent(
+        "BN2", "Haji Kamaluddin", "Brunei", "citizen", "Bruneian, owns a fish stall at a market in Bandar Seri Begawan",
+        "Keep your stall earning through the haze.",
+        "You own a fish stall at a market in Bandar Seri Begawan; you buy from fishermen at dawn and sell until "
+        "midday. When the haze is thick, fewer customers come and the fishermen go out less. You live in Kampong "
+        "Ayer with your wife; your grown children live nearby. " + _in_group_and_feed("Brunei"),
+        "Sees fewer customers at the market this morning in the haze.",
+        "You are a Bruneian citizen, Malay, and grew up in Kampong Ayer. You speak Malay at home. You are Muslim.",
+        55,
+    ),
+    "BN3": SocietyAgent(
+        "BN3", "Hazwan Ali", "Brunei", "citizen", "Bruneian, volunteers with a youth environmental group",
+        "Do your part for clean air and the environment in Brunei.",
+        "You work as an officer at a bank and volunteer with a youth environmental group that runs clean-ups, tree "
+        "planting and talks in schools; it has about 150 members and a social media page. You live in Tutong with "
+        "your parents. " + _in_group_and_feed("Brunei"),
+        "Sees members of your group postponing this weekend's clean-up because of the haze.",
+        "You are a Bruneian citizen, Malay, and grew up in Tutong. You speak Malay and English at home. You are "
+        "Muslim.",
+        30,
+    ),
+    "BN4": SocietyAgent(
+        "BN4", "Pengiran Azmi", "Brunei", "citizen", "Bruneian, the village head of a village in Tutong district",
+        "Look after the families in your village through the haze.",
+        "You are the village head of a village in Tutong district, appointed by the government. You pass residents' "
+        "concerns to the district office and government notices to residents, and you chair the village "
+        "consultative council. Brunei has no elected parliament; its Legislative Council is appointed. You live in "
+        "the village with your wife. " + _in_group_and_feed("Brunei"),
+        "Sees elderly residents of the village coughing at the mosque.",
+        "You are a Bruneian citizen, Malay, and grew up in Tutong. You speak Malay at home and English at work. You "
+        "are Muslim.",
+        58,
+    ),
+    "BN5": SocietyAgent(
+        "BN5", "Nadia Yusof", "Brunei", "citizen", "Bruneian, a university student who posts on Instagram",
+        "Keep up with your studies and your friends.",
+        "You study at Universiti Brunei Darussalam and post about student life, food and current events on "
+        "Instagram, where you have about 15,000 followers. You live with your parents in Gadong. "
+        + _in_group_and_feed("Brunei"),
+        "Sees the campus hazy on the way to class.",
+        "You are a Bruneian citizen, Malay, and grew up in Gadong. You speak Malay and English at home. You are "
+        "Muslim.",
+        22,
+    ),
+}
+
+
+def _v7_agents() -> dict[str, SocietyAgent]:
+    base = HAZE_SOCIETY_V6.agents
+
+    def edit(aid: str, **fields) -> SocietyAgent:
+        agent = SocietyAgent(**{**asdict(base[aid]), **fields})
+        assert agent != base[aid], aid
+        return agent
+
+    def swap(aid: str, old: str, new: str) -> str:
+        text = base[aid].private_knowledge
+        assert text.count(old) == 1, (aid, old)
+        return text.replace(old, new)
+
+    changed = {
+        "ID1": edit(
+            "ID1",
+            role="Indonesian, a ride-hailing driver in Bekasi who posts on social media",
+            private_knowledge=swap(
+                "ID1", "her children keep coughing.",
+                "her children keep coughing. You often post short videos and messages on social media, including the "
+                "photos your sister sends you.",
+            ),
+        ),
+        "ID3": edit("ID3", private_knowledge=swap(
+            "ID3",
+            "You are in the Indonesia group. You do not use the public regional feed, though you can see what is "
+            "posted there.",
+            _in_group_and_feed("Indonesia"),
+        )),
+        "BN1": edit("BN1", private_knowledge=swap(
+            "BN1", "You read and post in the public regional feed.", _in_group_and_feed("Brunei")
+        )),
+        "BN-G": edit("BN-G", private_knowledge=swap(
+            "BN-G", "You read the public regional feed",
+            "You monitor the Brunei group (its members are not told this) and you read the public regional feed",
+        )),
+    }
+    order = ["SG1", "SG2", "SG3", "SG4", "SG5", "SG-G", "MY1", "MY2", "MY3", "MY4", "MY5", "MY-G",
+             "ID2", "ID3", "ID5", "ID6", "ID1", "ID-G", "BN1", "BN2", "BN3", "BN4", "BN5", "BN-G"]
+    pool = {**base, **_V7_NEW, **changed}
+    return {aid: pool[aid] for aid in order}
+
+
+AGENTS_V7 = _v7_agents()
+# Group order inside each country: parent, business owner, civil society, political voice, online voice.
+_V7_GROUPS = (
+    ("sg_group", "Singapore group", "a private online group of Singaporeans", ("SG1", "SG2", "SG3", "SG4", "SG5"), "SG-G"),
+    ("my_group", "Malaysia group", "a private online group of Malaysians", ("MY1", "MY2", "MY3", "MY4", "MY5"), "MY-G"),
+    ("id_group", "Indonesia group", "a private online group of Indonesians", ("ID2", "ID3", "ID5", "ID6", "ID1"), "ID-G"),
+    ("bn_group", "Brunei group", "a private online group of Bruneians", ("BN1", "BN2", "BN3", "BN4", "BN5"), "BN-G"),
+)
+CHANNELS_V7 = tuple(Channel(cid, name, desc, members, (), (gov,)) for cid, name, desc, members, gov in _V7_GROUPS) + (
+    Channel(
+        "public_feed",
+        "public regional feed",
+        "a public online feed that everyone in the region can read",
+        tuple(m for *_, members, _ in _V7_GROUPS for m in members) + GOVERNMENTS,
+        (),
+        (),
+        _CUE_NOTES["public_feed"],
+    ),
+    Channel("diplomatic", "diplomatic channel", "a private channel between the four governments", GOVERNMENTS, (), (),
+            _CUE_NOTES["diplomatic"]),
+)
+
+HAZE_SOCIETY_V7 = SocietyPreset(
+    preset_id="HS7",
+    title="2026 Southeast Asian haze: 24 agents, six roles per country, talk only",
+    setting=SETTING_V7,
+    agents=AGENTS_V7,
+    channels=CHANNELS_V7,
+    stages=STAGES_V5,
+    memory_lookback=80,
+    date_every_round=True,
+    governments_post_first=True,
+    governments_private_talk=True,
+    min_output_per_round=True,
+)
+HAZE_SOCIETY_V7A = SocietyPreset(**{
+    **{name: getattr(HAZE_SOCIETY_V7, name) for name in HAZE_SOCIETY_V7.__dataclass_fields__},
+    "preset_id": "HS7A",
+    "title": "2026 Southeast Asian haze: 24 agents, six roles per country, talk and free-form actions",
+    "agent_actions": True,
+})
+SOCIETY_PRESETS[HAZE_SOCIETY_V7.preset_id] = HAZE_SOCIETY_V7
+SOCIETY_PRESETS[HAZE_SOCIETY_V7A.preset_id] = HAZE_SOCIETY_V7A

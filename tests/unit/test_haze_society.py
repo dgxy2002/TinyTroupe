@@ -336,3 +336,144 @@ def test_hs6_government_is_told_its_own_posts():
     world.post_scripted("public_feed", NAMES["ID-G"], "10 October", "we send oxygen", tell_source=True)
     assert "You posted in the public regional feed (10 October): we send oxygen" in _last_text(people["ID-G"])
     reset_simulation_state()
+
+
+# ---------------- HS7 / HS7A (user, 2026-11-29): 24 agents, six roles per country, free-form acts, per-round minimum
+HS7, HS7A = SOCIETY_PRESETS["HS7"], SOCIETY_PRESETS["HS7A"]
+N7 = {aid: a.name for aid, a in HS7.agents.items()}
+GOV = ("SG-G", "MY-G", "ID-G", "BN-G")
+
+
+def test_hs7_cast_is_balanced_and_situation_only():
+    countries = {}
+    for aid, agent in HS7.agents.items():
+        countries.setdefault(agent.country, []).append(aid)
+    assert {c: len(v) for c, v in countries.items()} == {"Singapore": 6, "Malaysia": 6, "Indonesia": 6, "Brunei": 6}
+    assert "Andreas Wijaya" not in N7.values()
+    # existing agents keep their facts, except the three documented edits
+    hs6 = SOCIETY_PRESETS["HS6"].agents
+    for aid in ("SG1", "SG2", "SG-G", "MY1", "MY2", "MY-G", "ID2", "ID-G"):
+        assert HS7.agents[aid] == hs6[aid]
+    assert "post short videos" in HS7.agents["ID1"].private_knowledge
+    assert "read and post in the public regional feed" in HS7.agents["ID3"].private_knowledge
+    assert "You monitor the Brunei group" in HS7.agents["BN-G"].private_knowledge
+    # personas give a situation, never a stance or an action to take
+    banned = re.compile(r"\b(must|should|oppose|opposes|criticise|boycott|protest|petition|sue|lawsuit|demand)\b", re.I)
+    for aid, agent in HS7.agents.items():
+        if aid in hs6:
+            continue
+        text = " ".join([agent.role, agent.immediate_priority, agent.private_knowledge, agent.initial_observation])
+        assert not banned.search(text), (aid, banned.search(text).group(0))
+    groups = {c.channel_id: c for c in HS7.channels}
+    assert set(groups) == {"sg_group", "my_group", "id_group", "bn_group", "public_feed", "diplomatic"}
+    for cid, gov in (("sg_group", "SG-G"), ("my_group", "MY-G"), ("id_group", "ID-G"), ("bn_group", "BN-G")):
+        assert len(groups[cid].speakers) == 5 and groups[cid].hidden_readers == (gov,)
+    feed = groups["public_feed"]
+    assert len(feed.speakers) == 24 and not feed.readers
+    assert HS7.memory_lookback == 80 and HS7.min_output_per_round and not HS7.agent_actions
+    # HS7A differs from HS7 only in its id, title and the action switch
+    same = {f for f in HS7.__dataclass_fields__ if f not in ("preset_id", "title", "agent_actions")}
+    assert all(getattr(HS7, f) == getattr(HS7A, f) for f in same) and HS7A.agent_actions
+    assert len({engine.preset_sha256(p) for p in (HS7, HS7A, SOCIETY_PRESETS["HS6"])}) == 3
+
+
+def test_hs7_full_run_turns_and_no_acts_without_the_switch(fake_agents, tmp_path):
+    world, people = build_world(HS7)
+    assert not people["SG1"]._mental_faculties
+    reset_simulation_state()
+    transcript = run_society(preset=HS7, run_id="E01", output_dir=tmp_path, cutoff_stage=8, free_rounds=0,
+                             simulation_model="m")
+    talks = [e for e in transcript["events"] if e["type"] == "TALK"]
+    # 20 in the groups + 20 in the feed + 4 diplomatic per round; governments never in the feed before the cutoff
+    assert [sum(1 for e in talks if e["round"] == r) for r in (1, 16)] == [44, 44]
+    gov = {N7[a] for a in GOV}
+    assert {e["channel"] for e in talks if e["agent"] in gov} == {"diplomatic"}
+    bn = [d for d in transcript["deliveries"] if d["channel"] == "bn_group"]
+    assert bn and all(N7["BN-G"] in d["recipients"] for d in bn)
+    record = transcript["round_records"][0]
+    assert record["reminded"] == [] and record["retried"] == [] and "government_acts" not in record
+    assert fake_agents["n"] == 44 * 16
+
+
+def test_hs7_per_round_minimum_reminds_then_retries(fake_agents, monkeypatch, tmp_path):
+    def act(self, return_actions=False, **kwargs):
+        fake_agents["n"] += 1
+        quiet = self.name == N7["BN2"]
+        self._fake = [{"type": "THINK", "content": "nothing to add"}] + (
+            [] if quiet else [{"type": "TALK", "content": f"hi from {self.name}", "target": ""}]
+        ) + [{"type": "DONE", "content": ""}]
+        return [{"action": a} for a in self._fake]
+
+    monkeypatch.setattr(TinyPerson, "act", act)
+    transcript = run_society(preset=HS7, run_id="E02", output_dir=tmp_path, cutoff_stage=1, free_rounds=0,
+                             simulation_model="m")
+    for record in transcript["round_records"]:
+        # silent in the Brunei group, reminded on the public-feed turn, then one retry, still silent
+        assert record["reminded"] == ["BN2"] and record["retried"] == ["BN2"] and record["silent_after_retry"] == ["BN2"]
+    retries = [a for a in transcript["private_and_public_actions"] if a.get("retry")]
+    assert len(retries) == 2 and {a["channel"] for a in retries} == {"public_feed"}
+    assert fake_agents["n"] == 2 * 45
+    world, people = build_world(HS7)
+    assert engine.SILENCE_CUE.strip() in engine._turn_cue(world, "public_feed", N7["BN2"], engine.SILENCE_CUE)
+    reset_simulation_state()
+
+
+def test_hs7a_acts_reach_the_channel_and_government_acts_become_news(fake_agents, monkeypatch, tmp_path):
+    world, people = build_world(HS7A)
+    prompt = people["SG1"]._mental_faculties[0].actions_definitions_prompt()
+    assert prompt.startswith("  - ACT: ") and "per turn" in prompt
+    assert not re.search(r"\b(boycott|protest|petition|lawsuit|statement|envoy)\b", prompt, re.I)
+    reset_simulation_state()
+
+    def act(self, return_actions=False, **kwargs):
+        fake_agents["n"] += 1
+        self._fake = [{"type": "THINK", "content": "plan"}]
+        if self.name == N7["MY3"]:
+            self._fake += [{"type": "ACT", "content": "I call a meeting of my colleagues", "target": ""},
+                           {"type": "ACT", "content": "a second act", "target": ""}]
+        elif self.name == N7["ID-G"]:
+            self._fake += [{"type": "ACT", "content": "orders more firefighters to Riau", "target": ""}]
+        else:
+            self._fake += [{"type": "TALK", "content": f"hi from {self.name}", "target": ""}]
+        self._fake += [{"type": "DONE", "content": ""}]
+        return [{"action": a} for a in self._fake]
+
+    monkeypatch.setattr(TinyPerson, "act", act)
+    transcript = run_society(preset=HS7A, run_id="E03", output_dir=tmp_path, cutoff_stage=1, free_rounds=0,
+                             simulation_model="m")
+    acts = [e for e in transcript["events"] if e["type"] == "ACT"]
+    mine = [e for e in acts if e["agent"] == N7["MY3"] and e["round"] == 1]
+    assert [e["accepted"] for e in mine] == [True, False, True, False]  # group turn, feed turn; second act dropped
+    delivered = [d for d in transcript["deliveries"] if d.get("act") and d["accepted"] and d["source"] == N7["MY3"]]
+    assert {d["channel"] for d in delivered} == {"my_group", "public_feed"}
+    assert N7["MY-G"] in next(d for d in delivered if d["channel"] == "my_group")["recipients"]
+    # an act counts as output: no reminder for MY3 or the governments
+    assert all("MY3" not in r["reminded"] and "ID-G" not in r["reminded"] for r in transcript["round_records"])
+    # the government's act from round 1 reaches everyone as news at the start of round 2
+    news = [e for e in transcript["events"] if e["type"] == "OBSERVE" and e["channel"] == "government_action"]
+    assert [e["round"] for e in news] == [2] and "orders more firefighters" in news[0]["content"]
+    assert transcript["round_records"][1]["government_acts"] == [f"{N7['ID-G']}: orders more firefighters to Riau"]
+    md = (tmp_path / "transcripts" / "E03.md").read_text(encoding="utf-8")
+    assert "*did:* I call a meeting" in md and "(not delivered: one act per turn)" in md
+    assert "Government action (news)" in md
+
+    # stage coder v4 reads accepted acts as DOES lines; v3 ignores them
+    path = str(tmp_path / "transcripts" / "E03.json")
+    run4 = haze_stage_coder.load_run(path, include_acts=True)
+    text, counts = haze_stage_coder.stage_text(run4, run4["stages"][0])
+    assert f"{N7['MY3']} (Malaysia) DOES: I call a meeting" in text and "a second act" not in text
+    # stage 1 = rounds 1-2: MY3 acts in its group and the feed each round; the government once a round
+    assert counts[N7["MY3"]]["does"] == 4 and counts[N7["ID-G"]]["does"] == 2
+    run3 = haze_stage_coder.load_run(path)
+    assert "DOES" not in haze_stage_coder.stage_text(run3, run3["stages"][0])[0]
+    assert "DOES lines" in haze_stage_coder.RUBRIC_V4 and "DOES" not in haze_stage_coder.RUBRIC_V3
+
+    # judge v3 sees every output, labelled; v2 sees spoken lines only
+    import haze_similarity_judge as judge
+    t = json.loads((tmp_path / "transcripts" / "E03.json").read_text(encoding="utf-8"))
+    v3 = judge.sim_lines(t, 1, "MY", "v3")
+    assert f"{N7['MY3']}: (did) I call a meeting" in v3 and "(thought) plan" in v3 and "a second act" not in v3
+    assert "(did)" not in judge.sim_lines(t, 1, "MY", "v2") and "plan" not in judge.sim_lines(t, 1, "MY", "v2")
+    assert "(did) orders more firefighters" in judge.gov_lines(t, 1, N7["ID-G"], "v3")
+    assert set(judge.V3_GOV_DIMENSIONS) == {"anticipation", "tone", "specificity", "cooperation", "conflict"}
+    assert '"did"' in judge.rubric("v3") and '"did"' in judge.gov_rubric("v3") and '"did"' not in judge.rubric("v2")

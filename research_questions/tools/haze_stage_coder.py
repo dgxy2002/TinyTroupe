@@ -15,6 +15,10 @@ Writes, under research_questions/outputs/<out>/ (refuses an existing folder):
     <run_id>.json  raw coder output per stage, with usage
     codes_long.csv one row per run x stage x agent x channel (speech/thought), one 0/1 column per label
 Run twice with different --out (pass a and b) to check agreement, as with the pair scores.
+
+--rubric v4 (HS7/HS7A, 2026-11-29): also codes DOES lines (accepted free-form ACT events) as a third part, "does",
+and adds two action labels, help_others and protective_behaviour (both also coded in speech and thought). v3 stays
+the default and its rubric text is unchanged, so HS4-HS6 codes stay comparable.
 """
 
 from __future__ import annotations
@@ -103,7 +107,39 @@ Reply with JSON only, in this form:
 "defends_own_country": false, "recall": [], "evidence": "..."}}, "thinks": {{...}} or null}}, ...}}}}"""
 
 
-def load_run(path: str) -> dict:
+RUBRIC_V3 = RUBRIC
+ACTIONS_V4 = ACTIONS + ["help_others", "protective_behaviour"]
+
+
+def _v4(text: str) -> str:
+    edits = [
+        ("private thoughts that nobody else hears.",
+         "private thoughts that nobody else hears. DOES lines are actions the participant takes (not words); others in "
+         "the same channel see them."),
+        ("code SAYS lines and THINKS lines separately", "code SAYS, THINKS and DOES lines separately"),
+        ("- \"actions\": list of actions the participant proposes, asks for or endorses.",
+         "- \"actions\": list of actions the participant proposes, asks for or endorses (for DOES, the actions they take)."),
+        ("specific means); demand_government_action (asks a government,\n  their own or another, to act or do more, when "
+         "none of the more specific values fits).",
+         "specific means); demand_government_action (asks a government,\n  their own or another, to act or do more, when "
+         "none of the more specific values fits); help_others (organises or gives practical help to other people, e.g. "
+         "masks, shelter, care); protective_behaviour (protects themselves or their family, e.g. staying indoors, masks, "
+         "air purifiers, closing a business)."),
+        ('"thinks": {...} or null}', '"thinks": {...} or null, "does": {...} or null}'),
+    ]
+    for old, new in edits:
+        assert text.count(old) == 1, old
+        text = text.replace(old, new)
+    return text
+
+
+RUBRIC_V4 = _v4(RUBRIC_V3)
+RUBRICS = {"v3": ("haze-stage-coding-v3", RUBRIC_V3, ACTIONS, ("says", "thinks")),
+           "v4": ("haze-stage-coding-v4", RUBRIC_V4, ACTIONS_V4, ("says", "thinks", "does"))}
+KINDS = {"TALK": "SAYS", "THINK": "THINKS", "ACT": "DOES"}
+
+
+def load_run(path: str, include_acts: bool = False) -> dict:
     data = json.loads(open(path, encoding="utf-8").read(), strict=False)
     scen = data["scenario"]
     countries = (scen.get("profile_treatment") or {}).get("countries") or {}
@@ -116,19 +152,20 @@ def load_run(path: str) -> dict:
     for i, start in enumerate(starts):
         end = starts[i + 1] - 1 if i + 1 < len(starts) else 10**6
         stages.append({"stage": i + 1, "first_round": start, "last_round": end, "news": news[start]})
-    events = [e for e in data["events"] if e.get("type") in ("TALK", "THINK") and e.get("content")]
+    types = ("TALK", "THINK", "ACT") if include_acts else ("TALK", "THINK")
+    events = [e for e in data["events"] if e.get("type") in types and e.get("content") and e.get("accepted", True)]
     return {"run_id": data["run"]["run_id"], "agents": agents, "stages": stages, "events": events}
 
 
 def stage_text(run: dict, stage: dict) -> tuple[str, dict]:
-    lines, counts = [], {name: {"says": 0, "thinks": 0} for name in run["agents"]}
+    lines, counts = [], {name: {"says": 0, "thinks": 0, "does": 0} for name in run["agents"]}
     for e in run["events"]:
         if not stage["first_round"] <= e["round"] <= stage["last_round"]:
             continue
         name = e["agent"]
         text = re.sub(r"^\s*STRATEGY:\s*[A-Z_ ]+\.\s*", "", e["content"]).strip()
-        kind = "SAYS" if e["type"] == "TALK" else "THINKS"
-        counts[name]["says" if kind == "SAYS" else "thinks"] += 1
+        kind = KINDS[e["type"]]
+        counts[name][kind.lower()] += 1
         where = f" [{e['channel']}]" if e.get("channel") else ""
         lines.append(f"Round {e['round']}{where}, {name} ({run['agents'][name]['country']}) {kind}: {text}")
     people = "\n".join(f"- {n} ({a['country']})" for n, a in run["agents"].items())
@@ -136,10 +173,10 @@ def stage_text(run: dict, stage: dict) -> tuple[str, dict]:
     return text, counts
 
 
-def call(model: str, text: str) -> tuple[dict, dict]:
+def call(model: str, text: str, rubric: str = RUBRIC_V3) -> tuple[dict, dict]:
     body = {
         "model": model,
-        "messages": [{"role": "system", "content": RUBRIC}, {"role": "user", "content": text}],
+        "messages": [{"role": "system", "content": rubric}, {"role": "user", "content": text}],
         "max_tokens": 12000,
         "usage": {"include": True},
     }
@@ -155,11 +192,12 @@ def call(model: str, text: str) -> tuple[dict, dict]:
     return json.loads(re.search(r"\{.*\}", content, re.S).group(0)), resp.get("usage", {})
 
 
-def rows_for(folder: str, run: dict, stage: dict, coded: dict, counts: dict, problems: list) -> list[dict]:
+def rows_for(folder: str, run: dict, stage: dict, coded: dict, counts: dict, problems: list,
+             actions: list = ACTIONS, parts: tuple = ("says", "thinks")) -> list[dict]:
     rows = []
     for name, info in run["agents"].items():
         entry = (coded.get("agents") or {}).get(name) or {}
-        for part in ("says", "thinks"):
+        for part in parts:
             c = entry.get(part)
             if counts[name][part] == 0 or not c:
                 if counts[name][part]:
@@ -172,7 +210,7 @@ def rows_for(folder: str, run: dict, stage: dict, coded: dict, counts: dict, pro
                 "defends_own_country": int(bool(c.get("defends_own_country"))),
                 "recall": ";".join(map(str, c.get("recall") or [])), "evidence": c.get("evidence", ""),
             }
-            for field, allowed in (("blame", BLAME), ("actions", ACTIONS), ("rejected", ACTIONS)):
+            for field, allowed in (("blame", BLAME), ("actions", actions), ("rejected", actions)):
                 got = set(c.get(field) or [])
                 for bad in got - set(allowed):
                     problems.append(f"{run['run_id']} stage {stage['stage']} {name} {part}: unknown {field} {bad!r}")
@@ -189,7 +227,9 @@ def main() -> None:
     p.add_argument("--out", required=True)
     p.add_argument("--model", default="anthropic/claude-sonnet-5.5")
     p.add_argument("--folders", nargs="+", required=True)
+    p.add_argument("--rubric", choices=sorted(RUBRICS), default="v3")
     args = p.parse_args()
+    version, rubric, actions, parts = RUBRICS[args.rubric]
     load_dotenv(REPO / ".env")
     out = OUTPUTS / args.out
     if out.exists():
@@ -198,16 +238,16 @@ def main() -> None:
     total, rows, problems = 0.0, [], []
     for folder in args.folders:
         for path in sorted(glob.glob(str(OUTPUTS / folder / "transcripts" / "*.json"))):
-            run = load_run(path)
-            record = {"rubric": RUBRIC_VERSION, "model": args.model, "folder": folder, "run_id": run["run_id"], "stages": []}
+            run = load_run(path, include_acts="does" in parts)
+            record = {"rubric": version, "model": args.model, "folder": folder, "run_id": run["run_id"], "stages": []}
             for stage in run["stages"]:
                 text, counts = stage_text(run, stage)
-                if not any(c["says"] or c["thinks"] for c in counts.values()):
+                if not any(any(c.values()) for c in counts.values()):
                     continue
-                coded, usage = call(args.model, text)
+                coded, usage = call(args.model, text, rubric)
                 total += usage.get("cost") or 0
                 record["stages"].append({**{k: stage[k] for k in ("stage", "first_round", "last_round")}, "usage": usage, **coded})
-                rows += rows_for(folder, run, stage, coded, counts, problems)
+                rows += rows_for(folder, run, stage, coded, counts, problems, actions, parts)
                 print(f"{run['run_id']} stage {stage['stage']}: ${usage.get('cost') or 0:.4f}", flush=True)
             (out / f"{folder}.{run['run_id']}.json").write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
     if rows:

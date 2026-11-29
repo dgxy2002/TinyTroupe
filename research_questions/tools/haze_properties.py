@@ -68,6 +68,16 @@ def main() -> None:
               f"{sum(x['parrot'] for x in talk) / n:.2f}")
         silent = {a: round(1 - spoke[a] / turns[a], 2) for a in turns if turns[a]}
         print(f"  share of offered turns left silent: {silent}")
+        # HS7/HS7A: free-form acts and the per-round minimum (reminders, retries, still silent).
+        acts = [e for e in t["events"] if e["type"] == "ACT"]
+        if acts:
+            accepted = [e for e in acts if e.get("accepted", True)]
+            print(f"  acts: {len(accepted)} delivered, {len(acts) - len(accepted)} dropped (second act in a turn); "
+                  f"by agent {dict(Counter(e['agent'] for e in accepted).most_common())}")
+        records = t.get("round_records", [])
+        if any("reminded" in r for r in records):
+            total = {k: sum(len(r.get(k, [])) for r in records) for k in ("reminded", "retried", "silent_after_retry")}
+            print(f"  per-round minimum over {len(records)} rounds: {total}")
         if args.codes:
             with open(OUTPUTS / args.codes / "codes_long.csv", encoding="utf-8") as f:
                 codes = list(csv.DictReader(f))
