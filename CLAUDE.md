@@ -235,6 +235,18 @@ cutoffs, costs; section 9 sources every government fact). Dated record of every 
   judge v3 and Brunei-pooled reports): people and government dimensions in one table, no overall 0-10 rows, real-stage
   values only, columns by round pair (R1-2 ... R15-16), Simulated / Real / How they compare for overall and by
   country (quotes checked against the transcript), appendix of what was injected each round.
+- **HS7A runs 2 and 3 (2026-11-30/12-01, user: "ok run 2 more"; `outputs/society-hs7a-e2e2`, `-e2e3`, both read in full;
+  runs $20.31 + $21.29, scoring $7.70 + $8.28, batch $57.58 vs estimate ~$55; design note section 19).** Both crashed once
+  on an engine bug (two government acts in one round shared the persona key `round N`); fixed in `society/engine.py`
+  (second act gets `round N (2)`, earlier prompts unchanged) and both resumed from their checkpoints. Coder now retries
+  malformed JSON (run 3 pass b redone as `haze-coding-v4-hs7a-e2e3-b2`). Three-run judge v3: people 3.74 vs wrong stage
+  3.36 (p = 0.26; the pilot was the best run), governments 3.97 vs 3.38 (p = 0.013), Brunei-pooled 3.29 vs 2.79
+  (p = 0.070). Every run: "oxygen" anger everywhere, Indonesians disown the official, Indonesia's government pushes back
+  in words only, accepts help before 15 Oct. Never: boycott of Indonesian products, protest, Indonesian citizen
+  apology, Indonesian hostile measure. Varies: boycott 2/3, petition 1/3, class action 1/3 (run 3), a government raises
+  the gas cut 1/3, invented relief packages 2/3 (run 3: 27 acts, mostly a relief chain). Summary file
+  `haze_hs7a_results_summary.md` now holds three-run averages, a run-by-run table and a "how often" section (pilot-only
+  version in git 8a7d3c7). Run 3 pass b's crash left an empty folder `haze-coding-v4-hs7a-e2e3-b` (kept). 246 tests pass.
 - **Tools and engine notes:** stage coder `tools/haze_stage_coder.py`, rubric `haze-stage-coding-v3` (v2 checked on
   the four-citizen pilots: two passes agree on anger 92%, stance 93%; v3 only rewords the opening for governments and
   channels; a pass once dropped one agent's code). `research_questions/society/` is separate from the 4-agent engine,
@@ -466,7 +478,7 @@ launched 2026-11-20 (about $20).
   research_questions/outputs/<folder>/checkpoints/R01-cutoff.json`. Prints each run's cost.
 - **Haze stage coder:** `python research_questions/tools/haze_stage_coder.py --out <new-id> --folders <run folders>`
   (Sonnet 5.5; one call per stage; refuses an existing `--out`; writes `codes_long.csv`). About $0.20 per 13-agent run.
-- **Tests (236 pass):** `python -m pytest tests/unit/test_conflict_pipeline.py tests/unit/test_research_question_presets.py
+- **Tests (246 pass):** `python -m pytest tests/unit/test_conflict_pipeline.py tests/unit/test_research_question_presets.py
   tests/unit/test_s26_chope_priorities.py tests/unit/test_move_coding_and_label_probe.py tests/unit/test_haze_society.py
   -q --no-cov`. (`pytest --timeout` is blocked by the seleniumbase plugin; use the shell's `timeout`.)
   `test_s26_chope_priorities.py` holds a block per scenario family (faith in biography and setting, no conduct words in

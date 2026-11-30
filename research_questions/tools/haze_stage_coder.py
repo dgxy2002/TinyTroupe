@@ -173,7 +173,20 @@ def stage_text(run: dict, stage: dict) -> tuple[str, dict]:
     return text, counts
 
 
-def call(model: str, text: str, rubric: str = RUBRIC_V3) -> tuple[dict, dict]:
+def call(model: str, text: str, rubric: str = RUBRIC_V3, attempts: int = 3) -> tuple[dict, dict]:
+    """Code one stage; retry when the reply is not valid JSON (pass b of hs7a-e2e3 crashed on it, 2026-12-01).
+    Mechanical only: same rubric and prompt; the costs of failed attempts are added to the returned usage."""
+    spent = 0.0
+    for attempt in range(1, attempts + 1):
+        coded, usage = _call_once(model, text, rubric)
+        spent += usage.get("cost") or 0
+        if coded is not None:
+            return coded, {**usage, "cost": spent}
+        print(f"  malformed JSON, retry {attempt}", flush=True)
+    raise ValueError("coder returned malformed JSON three times")
+
+
+def _call_once(model: str, text: str, rubric: str) -> tuple[dict | None, dict]:
     body = {
         "model": model,
         "messages": [{"role": "system", "content": rubric}, {"role": "user", "content": text}],
@@ -189,7 +202,10 @@ def call(model: str, text: str, rubric: str = RUBRIC_V3) -> tuple[dict, dict]:
     r.raise_for_status()
     resp = r.json()
     content = resp["choices"][0]["message"]["content"]
-    return json.loads(re.search(r"\{.*\}", content, re.S).group(0)), resp.get("usage", {})
+    try:
+        return json.loads(re.search(r"\{.*\}", content, re.S).group(0)), resp.get("usage", {})
+    except (AttributeError, json.JSONDecodeError):
+        return None, resp.get("usage", {})
 
 
 def rows_for(folder: str, run: dict, stage: dict, coded: dict, counts: dict, problems: list,

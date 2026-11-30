@@ -489,9 +489,15 @@ def run_society(
         government_acts: list[str] = []
         for act in getattr(world, "pending_public_acts", []):
             text = f"{act['source']}: {act['content']}"
+            # One key per act: the first act of a round keeps "round N" (as in the HS7A pilot); a second act in
+            # the same round gets "round N (2)" instead of clashing with the first (crash in hs7a-e2e3, round 10).
+            known = next(iter(people.values()))._persona.get("government_actions_so_far", {})
+            key, extra = f"round {act['round']}", 2
+            while key in known and known[key] != text:
+                key, extra = f"round {act['round']} ({extra})", extra + 1
             for person in people.values():
                 person.socialize(f"News of a government action: {text}", source=world)
-                person.include_persona_definitions({"government_actions_so_far": {f"round {act['round']}": text}})
+                person.include_persona_definitions({"government_actions_so_far": {key: text}})
             government_acts.append(text)
             events.append(
                 {"round": round_number, "turn": 0, "agent": act["source"], "action_index": 0, "type": "OBSERVE",

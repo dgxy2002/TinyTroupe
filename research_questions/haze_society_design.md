@@ -532,3 +532,50 @@ overall 3.69 vs control 2.88 (6 of 8 stages higher, 0 lower, p = 0.031); Feel 0.
 0.28 (0.34), Act 0.34 (0.27). Stage 4 ("oxygen") 6.0, the highest: the Bruneians' anger and boycott talk matched the
 region's. Stages 7-8 scored 2.0: the Bruneians were calm and grateful for rain and the apology while the region's
 publics were hostile.
+
+## 19. HS7A runs 2 and 3 (2026-11-30/12-01; user: "ok run 2 more")
+
+Runs `outputs/society-hs7a-e2e2` and `-e2e3`, same preset as the pilot (preset and prompt hashes checked equal before
+launch), both read in full (talk and acts; thoughts at the key moments). **Run 2 $20.31 (718 calls), run 3 $21.29 (708
+calls); scoring $7.70 and $8.28; batch $57.58 against an estimate of about $55** (run 3 cost more than the pilot, and one
+coder pass had to be redone). Summary for the user, now three-run averages: `research_questions/haze_hs7a_results_summary.md`
+(the pilot-only version is in git, commit 8a7d3c7).
+
+- **Engine bug found and fixed (both runs crashed once, resumed from their checkpoints, nothing paid twice):** two
+  government acts in the same round were stored in every persona under the same key `round N`, and the second clashed
+  with the first (`merge_dicts` refuses to overwrite). Run 3 crashed at round 10 (Singapore and Brunei relief
+  announcements in round 9), run 2 at round 14 (all four governments acted in round 14). Fix in `society/engine.py`: the
+  first act of a round keeps `round N`, a second one gets `round N (2)`, so every case that worked before renders the
+  same prompt. The pilot never had two acts in a round. Calls refused by OpenRouter's Google AI Studio route ("User
+  location is not supported", 16 per run) return an empty reply that TinyTroupe retries (`repeat_on_error`, up to 5);
+  no turn was lost and they are not billed.
+- **Coder retry added:** pass b of run 3's stage coder stopped at stage 4 on malformed JSON (no retry existed). Added
+  the judge's retry (up to 3 attempts, same rubric and prompt, failed attempts' cost counted) to
+  `tools/haze_stage_coder.py`; rerun into `outputs/haze-coding-v4-hs7a-e2e3-b2` (the empty `-b` folder is left as is).
+- **Judge v3, three runs (`haze_judge_report.py` over all six passes):** people 3.74 vs wrong stage 3.36 (13 higher, 7
+  lower of 22 pairs, p = 0.26); per run 4.27 / 3.50 / 3.45 vs 3.48 / 3.36 / 3.23 (p = 0.096 / 1.00 / 0.45). Feel 0.44,
+  Blame 0.50, Others 0.33, Act 0.43. Governments 3.97 vs 3.38 (14 higher, 3 lower of 21, p = 0.013); per run 4.10 /
+  3.79 / 4.03 vs 3.88 / 3.29 / 2.97 (p = 0.48 / 0.45 / 0.035). Tone 0.71, Foresight 0.42, Moves 0.60. Indonesia's
+  government gains most over the control (3.95 vs 2.38). Judge v2: people 3.73 vs 3.04 (p = 0.21), governments 3.72
+  vs 3.21 (p = 0.26). Brunei-pooled: 3.29 vs 2.79 (7 of 8 stages higher, p = 0.070); per run 3.69 / 3.44 / 2.75. Pass
+  agreement (same method for all runs) v3 people 86 / 86 / 85%, governments 91 / 90 / 86%. The pilot was the best run
+  for the people; with three runs the people's advantage over the wrong stage is no longer clear.
+- **Acts:** pilot 9, run 2 8, run 3 27 (19 by governments, mostly a relief chain: Malaysia's emergency aid on 14 Oct,
+  the others followed, then missed deadlines, apologies for the delays, detailed packages, paperwork complaints and
+  promises to simplify). Government acts becoming next round's news fed the relief drift. In run 3's last round
+  Singapore and Indonesia re-posted their 23 October announcements word for word (never delivered: no later round).
+- **How often (out of 3):** "oxygen" anger in all four countries 3; Indonesian citizens disown the official 3; any
+  Indonesian citizen apology 0; boycott backed 2 (pilot, run 3; always the listed companies, never Indonesian
+  products); petition 1 (run 2, Malaysian haze law); class action 1 (run 3, Rina's act on 14 Oct); protest 0;
+  Malaysians distrust "no Malaysian companies" 2; Indonesia's government disowns "oxygen" privately 3 (run 3 only
+  implicitly); accepts help before 15 Oct 3 (11 Sep, 13 Oct, 14 Oct); pushes back on Singapore's notices in words 3
+  (run 3 strongest: "sole jurisdiction", "unilateral", "extraterritorially"); concrete hostile measure 0; a government
+  raises the gas cut 1 (run 3, Singapore privately; Indonesia calls it hypocrisy); Singapore's 2015-like aircraft offer
+  2; governments' invented relief packages 2 (runs 2 and 3); earlier haze year recalled 0.
+- **Coder v4 (citizens' talk, mean of two passes):** boycott MY / SG / ID / BN pilot 20 / 20.5 / 6 / 4.5, run 2
+  0 / 1.5 / 0 / 0, run 3 3 / 5 / 0 / 1; petition only in run 2 (MY 13.5, SG 10, BN 8.5, incl. hashtag campaigns);
+  legal action highest in run 2 Malaysia (23.5, the haze-law campaign) and run 3 Indonesia (12.5, the class action);
+  trade or energy measures and apology demands 0 everywhere. Anger peaks at stage 4 everywhere in the pilot; in runs 2
+  and 3 at stage 3, 4 or 5 (Singapore at stage 3, the F1 / Greenpeace stage, in both).
+- **Properties:** echo 21% (run 2) and 15% (run 3) of citizen lines; parroting 1-2%; per-round minimum reminders 20
+  and 5, retries 11 and 3, still silent 10 and 3; recall codes 25 and 21, all vague except Kelvin's biographical 2015.
