@@ -1,4 +1,6 @@
-"""Run case-study attempts in parallel on Gemini 2.5 Pro, then code them with Haiku.
+"""Run case-study attempts in parallel on Gemini 3.1 Pro Preview, then code them with Haiku.
+
+Every case run up to 2026-12-01 used Gemini 2.5 Pro, which left OpenRouter by 2026-12-03.
 
 Usage (from the repo root):
     python research_questions/tools/run_cases.py S46:HW1:r12:12 S48:HW3:r12:12
@@ -42,7 +44,7 @@ def attempt(pair: str) -> str:
         [
             sys.executable, "-m", "research_questions",
             "--preset", preset, "--scenario", scenario, "--configuration", cell,
-            "--api-type", "openrouter", "--simulation-model", "google/gemini-2.5-pro",
+            "--api-type", "openrouter", "--simulation-model", "google/gemini-3.1-pro-preview",
             "--evaluator-model", "openai/gpt-5-mini", "--evaluator-max-completion-tokens", "12000",
             "--experiment-id", folder, *rounds,
         ],

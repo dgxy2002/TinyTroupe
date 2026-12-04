@@ -1,7 +1,8 @@
 """Baseline for the haze forecasts: ask the simulator's model directly what happens next (2026-11-26).
 
 The society runs give 13 agents the real news up to a cutoff and let them act. This baseline gives the same news to
-the same model (Gemini 2.5 Pro, via OpenRouter, no tools or web search) once per sample and asks for a forecast of
+the same model (Gemini 3.1 Pro Preview since 2026-12-03; Gemini 2.5 Pro for the 2026-11-26 baseline; via
+OpenRouter, no tools or web search) once per sample and asks for a forecast of
 the next ten days. If the society does not beat this, the society adds nothing for prediction.
 
 Usage (from the repo root):
@@ -46,7 +47,7 @@ def main() -> None:
     p.add_argument("--out", required=True)
     p.add_argument("--cutoff", type=int, default=4)
     p.add_argument("--samples", type=int, default=10)
-    p.add_argument("--model", default="google/gemini-2.5-pro")
+    p.add_argument("--model", default="google/gemini-3.1-pro-preview")
     args = p.parse_args()
     load_dotenv(REPO / ".env")
     out = REPO / "research_questions" / "outputs" / args.out

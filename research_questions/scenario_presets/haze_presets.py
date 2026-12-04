@@ -3,7 +3,7 @@
 First real-world-event scenario (Shaoyang's brief, 2026-11-16/17): each agent is an ordinary citizen of one
 country, not a specific person in a made-up dispute, and the run is compared afterwards with what actually happened.
 The episode is the most recent one, August to November 2026, which is after the simulator's training data (Gemini
-2.5 Pro), so the agents cannot recite how it went; they still know earlier episodes (2013, 2015, 2019).
+2.5 Pro; its replacement from 2026-12-03, Gemini 3.1 Pro Preview, was released in February 2026), so the agents cannot recite how it went; they still know earlier episodes (2013, 2015, 2019).
 
 Design (user decisions 2026-11-19): one citizen per country, a staged timeline, built but not run.
 - Countries: Singapore, Malaysia and Indonesia, the three at the centre of the 2026 dispute, plus Brunei, which was

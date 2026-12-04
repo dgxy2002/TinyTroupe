@@ -37,7 +37,8 @@ def main() -> None:
     p.add_argument("--free-rounds", type=int, default=4)
     p.add_argument("--runs", nargs="+", required=True, help="run ids, e.g. R01 R02")
     p.add_argument("--fork-from", type=Path, help="a <run>-cutoff.json checkpoint to start free play from")
-    p.add_argument("--model", default="google/gemini-2.5-pro")
+    # Gemini 2.5 Pro (every run up to 2026-12-01) left OpenRouter by 2026-12-03; 3.1 Pro Preview replaces it.
+    p.add_argument("--model", default="google/gemini-3.1-pro-preview")
     p.add_argument("--api-type", default="openrouter")
     p.add_argument("--agent-max-completion-tokens", type=int, default=4096)
     args = p.parse_args()
