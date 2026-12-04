@@ -420,6 +420,13 @@ launched 2026-11-20 (about $20).
 - **Do not delete or overwrite anything in `outputs/`, `outputs_old/` or `reference folders/`** unless the user asks.
 - **Every run is type 3 on Gemini 2.5 Pro** (user decision 2026-11-09) unless the user asks otherwise. Type 1 was never
   run on Pro, so do not claim type 1 fails on Pro.
+- **Backbone switch (2026-12-03, user: "change the code to use 3.1pro, but do not do a run yet"):** Gemini 2.5 Pro
+  (`google/gemini-2.5-pro`, stable, served by Google AI Studio; every run up to 1 Dec) is no longer on OpenRouter (404:
+  "no provider serves this model anymore"; the `-preview` ID too). New default `google/gemini-3.1-pro-preview` (released
+  19 Feb 2026, before the 2026 haze; $2/$12 per M vs $1.25/$10; same 1M context, 65,536 max output, Gemini tokenizer,
+  thinking on) in `run_society.py`, `run_cases.py`, `haze_baseline_forecast.py`. Test call answered. Never pool 3.1
+  runs with 2.5 runs; pilot one run and read it in full first. Check whether the 4,096 agent reply cap truncates
+  thinking. Gemini 4 and other models released from Aug 2026 may know the haze; avoid them.
 - **Never state a resolution goal** to agents; no "must" in setting or trigger. A supplied need ("For you, ...") is
   scenario building, not a goal (user decision).
 - **Read every transcript in full before reporting.** Report unresolved and weak runs, not only good ones. Do not change
@@ -446,7 +453,7 @@ launched 2026-11-20 (about $20).
   llama-index-embeddings-azure-openai` (or `pip install -e .`). Run scripts from the repo root (`PYTHONPATH=.` if a
   script cannot import `research_questions`). Print with `PYTHONIOENCODING=utf-8`; console mojibake for dashes is a
   display issue, source files are UTF-8.
-- **Run settings:** Gemini 2.5 Pro simulator, `gpt-5-mini` evaluator (rubric `conflict-trajectory-rubric-v2.6`,
+- **Run settings:** Gemini 2.5 Pro simulator (3.1 Pro Preview from 2026-12-03, see section 2), `gpt-5-mini` evaluator (rubric `conflict-trajectory-rubric-v2.6`,
   `--evaluator-max-completion-tokens 12000`, or it crashes with `LengthFinishReasonError`), Haiku 5.5 move coding,
   private debrief on, **12 rounds**, role A opens. About $0.60-0.96 per run (bereavement rooms about $0.72).
 - **Run cases:** `python research_questions/tools/run_cases.py S67:RO1:r12:12 ...` (SCENARIO:CELL:VERSION:ROUNDS, four in
