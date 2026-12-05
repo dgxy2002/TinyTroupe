@@ -206,7 +206,7 @@ cutoffs, costs; section 9 sources every government fact). Dated record of every 
   untouched (judge v2 uses them); using v2 needs a new judge version and rescoring all runs, reported as post hoc. New
   real moves found: Indonesian police chief suspecting neighbours (19 Oct), electricity sales questioned (26 Oct), LNG
   re-export claim (29 Oct), pilgrims advised not to transit Singapore (by 3 Nov), Malaysia blaming farmers (21 Oct) and
-  citing "slight strain" with Singapore; public: SG petition (PM.Haze), MY MPs on compensation and a formal complaint,
+  citing "slight strain" with Singapore [corrected 2026-12-05: the remark, on 5 Nov, was that Singapore's legal action affected Singapore-Indonesia relations; "farmers" was likely 13 Oct, not 21 Oct; see news_injection.md section 6]; public: SG petition (PM.Haze), MY MPs on compensation and a formal complaint,
   ID lawsuits and mutual aid. The notes still miss the Malaysian boycott (in v1 rows).
 - **HS7 / HS7A built 2026-11-29, not run (user: "ok build it"; design note section 17):** 24 agents, six roles per
   country (parent, business owner, civil society, political voice, online voice, government), balanced regardless of
@@ -247,6 +247,107 @@ cutoffs, costs; section 9 sources every government fact). Dated record of every 
   the gas cut 1/3, invented relief packages 2/3 (run 3: 27 acts, mostly a relief chain). Summary file
   `haze_hs7a_results_summary.md` now holds three-run averages, a run-by-run table and a "how often" section (pilot-only
   version in git 8a7d3c7). Run 3 pass b's crash left an empty folder `haze-coding-v4-hs7a-e2e3-b` (kept). 246 tests pass.
+- **Feedback after the latest discussion (user, 2026-12-04; nothing built yet):** (1) dimensions must be specific and
+  readable at a glance (split "feel" into anger etc.); not every dimension needs a similarity score; "act" can be a
+  one-to-one check of whether each real event happened in the simulation; (2) re-examine the ground truth: news may
+  quote selectively, so find other sources; (3) remove the government agents; (4) the haze work is not yet convincing.
+  Order now: is the framework good enough (enough agents and backgrounds once governments go), then what the simulator
+  can show, then results and whether it predicts. Reddit is blocked to me (403 on JSON, empty HTML, web search and
+  fetch refuse reddit.com; tested 2026-12-04); options: the user saves threads as `.json` by a fixed rule, or the
+  official API with the user's app key. **Plan drafted 2026-12-05 (user asked for a critical review and a full plan):
+  `research_questions/haze_plan_hs8.md`** (critique with evidence; HS8: 27 citizens, no governments, political
+  alignment/trust/news source/social-media use as persona facts, national feeds + regional thread on news rounds +
+  "trending elsewhere" digest; news holds outside events only, so the MP's boycott call, "banana republic" and Lutfi
+  are removed; ground truth v3 by evidence layer: event register, YouTube comments coded with the same coder as the
+  simulation, Google Trends, polls, news for illustration; dimensions = event checklist with false alarms + side-by-side
+  levels, no similarity score; controls: single LLM, isolated agents, counterfactual; 2026 is a development set,
+  held-out test needs a frozen design). Seven decisions open for the user; nothing built or run. Decided 2026-12-05: 8 citizens each in ID, MY, SG and Brunei 3
+(the company spokesperson was dropped because company words are news inputs, and a young online Singaporean was added).
+Plan amended: safeguards on the persona facts (sources from outside the haze record, committed before any run,
+an ablation run without them), borderline inputs, and conditions on levels (they need layer B; compare shapes first). Timeline check (plan 3.1a): stage dates hold, but
+fixes are needed: PSI first unhealthy on 4 Sep (not 3 Sep); the 20-entity list came from Greenpeace Indonesia and
+Pantau Gambut, dated 5 Oct; Prabowo's 21 Oct "insult ... we will expose their companies" was softened in every HS5-HS7A
+run to "indications that foreign companies were involved"; about 25 government moves were never injected; split stage 8
+(about 30 Oct and 16 Nov). Proposed, not built. Rounds revised (plan 3.2): 18 dated rounds, news by date every round (everything since the last round), one turn a round in which each agent chooses national feed, regional thread or silence, trending digest, no per-round minimum; about $17-24 a run (two-turn alternative $29-39). Then revised (user agreed): alternating rounds kept (9 news rounds 4 Sep, 18 Sep, 9 Oct, 11 Oct, 16 Oct, 21 Oct, 26 Oct, 30 Oct, 16 Nov, each followed by a quiet round dated the next day); government words go in as news. **`research_questions/news_injection.md`** holds the exact bulletins, word for word, with source IDs, every item checked against the fetched texts (2026-12-05). Unverifiable items removed, including several injected in HS5-HS7A: Japan's helicopters, Vietnam, Malaysia's offer details, "no reply" (11 Oct), "Indonesia accepts help 15 Oct", Jakarta, Timor-Leste schools, PSI 229 (really 226), "8 per cent", "Smoke can cross borders, so can money", "ended measures 7 Nov". Decided (user, 2026-12-05): everyone gets every item; single-source items kept and attributed; NGO research reports kept as news; no cuts before the pilot. parlimen.gov.my unreachable from here (TCP timeouts), so the dates were settled from NST, The Vibes, The Star and CodeBlue instead. Gemini 3.1 Pro
+  knowledge cutoff: January 2025 (Gemini API docs).
+- **Ground truth v3 collection (2026-12-05; `research_questions/haze_ground_truth_v3_collection.md`, rules fixed before
+  data):**
+  - **YouTube:**
+    - Key in `.env` as `YOUTUBE_API_KEY`; scripts `tools/haze_youtube_feasibility.py` and
+      `tools/haze_youtube_collect.py`.
+    - Small test (W2, Malaysia and Indonesia) passed: 67 and 74 of 100 comments carried a coded dimension.
+    - Collected 9,124 comments (SG 2,754, MY 1,933, ID 4,437; 5 videos per country per window) into
+      `research_news_sources/youtube/` (gitignored).
+    - Raw comments must be deleted or refreshed by 4 Jan 2027 (policy III.E.4.d).
+    - III.E.4.h ("derived data or metrics") may forbid LLM coding. **User accepted the risk (2026-12-05).** Code
+      before 4 Jan 2027, then delete the raw text. Singapore W2 check also passed (73 of 100). Nothing coded.
+  - **Reddit:** JSON blocked in the user's browser ("blocked by network security"); fallbacks are in the file.
+  - **Google Trends:** downloaded by the user 2026-12-05 into `research_news_sources/trends/` (renamed to
+    `trends_SG/MY/ID/BN/region_haze.csv`; peaks and problems in the collection file). Peaks: Brunei 1 Sep, Singapore
+    14 Oct, Malaysia 8-15 Oct. The ID and MY haze terms are squashed by unrelated country-name spikes, so they need
+    separate downloads.
+  - **Top-up by round (2026-12-06):**
+    - Each comment is placed by its posting date into one of the 9 simulated news rounds.
+    - 834 comments from 50 videos were added (`relevance_topup.csv`, `comments/topup_*.jsonl`; the
+      `round-counts`/`topup-*` steps in `haze_youtube_collect.py`), giving **9,958 comments** in all.
+    - Cells still under 200 (hollow markers): SG R1, SG R5, MY R1, MY R11, MY R13, MY R15.
+  - **Dimensions (user, 2026-12-06; written into `haze_plan_hs8.md` sections 5 and 6, plan updated the same day):**
+    - Scored 1-5: anger, worry, relief, hostility, supportiveness. Hostility and supportiveness are scored towards a
+      named country. Plotted as the share of posts scoring 3 or more.
+    - Mapped one-to-one: what people did, what they demanded, who they blamed.
+    - The real line comes from YouTube comments, using the same blind labeller as the simulation; news is used only for
+      events.
+    - Brunei is plotted as "control, simulated only" against the pooled MY/SG/ID real line. Its expectations are fixed
+      before any run: worry and relief follow Brunei's own air (worst 31 Aug-5 Sep); anger and hostility stay low.
+    - Pooled by country: each comment and each post counts once; role breakdowns are showcase only.
+    - Disagreement within a country was dropped, because there is no real evidence of it.
+    - Blame and demand are tagged on every post and comment; a category is "present" above a share threshold
+      (proposed 5%), fixed after the labeller test.
+    - The labeller must be final before 4 Jan 2027 (the raw comments are then deleted); it is tested with a hand
+      check of 50 or more comments and a length check.
+    - Still open: Brunei 3 or 8 agents, budget, held-out event, persona-fact sources. **No HS8 run without the user's
+      go-ahead.**
+  - **Labeller (2026-12-06):** rubric `haze-label-v1` and its pass criteria are in
+    `research_questions/haze_labeller_rubric.md` (the prompt is read from that file); the script is
+    `tools/haze_labeller.py` (`sample` / `label` / `report`).
+    - Test: 300 real comments plus 150 HS7A posts, two passes each of Sonnet 5.5 and Haiku 5.5, and my hand labels on
+      50 comments made before any model output. Folder `research_news_sources/youtube/label-test1/` (gitignored).
+      Cost $3.04.
+    - Both models pass every fixed criterion. Pass kappas are 0.82-0.97; agreement with the hand labels is 90-100%.
+    - The length check flags longer simulated posts as angrier (11% against 37%); real comments show no length effect.
+    - Haiku marks fewer comments hostile than Sonnet (16% against 22%).
+    - About half the real comments are relevant once the country filter is applied.
+    - Full labelling, measured: Sonnet about $32 a pass, Haiku about $1.90 a pass.
+    - **Full labelling done (2026-12-06, user: Haiku, one pass):** 9,957 comments, no failed batch, $2.04
+      (`research_news_sources/youtube/label-full-v1/`). Relevant after the country filter: SG 1,941, MY 1,008,
+      ID 1,946.
+  - **HS8 built (2026-12-06, user: "ok start building hs8"; not run).**
+    - Presets `HS8` and `HS8-nofacts` (the ablation) in `society/haze_society.py`.
+    - Cast: 27 citizens (8 ID, 8 MY, 8 SG, 3 BN, the user's decision), no governments. Existing agents keep their
+      facts; only the line about where they post changes. Ten new personas.
+    - Dewi Lestari was replaced by Maria Simanjuntak, a Jakarta environmental NGO campaigner (user: keep 8). The
+      coverage check (plan 2.3) had found Indonesian NGOs the one real gap: 14 of 52 Indonesian rows.
+    - Three background facts per agent: vote, news sources and social-media use. Sources and the allocation rule
+      (real shares, then a seeded draw) are in `haze_hs8_persona_facts.md`, a draft for the user's review.
+    - The user said 2026-12-06 that the facts must not skew output. So satisfaction with the government was dropped,
+      the "rarely post" lines were softened, and a note says the facts describe life before August 2026 and do not
+      say what the agent thinks now.
+    - Scoring rules drafted in `haze_hs8_scoring_rules.md`: yes / partly / no definitions for the 12 real events,
+      the false-alarm rule, and the present threshold.
+      - From the real labels, 5% marks 36% of cells present and 10% marks 15%.
+      - **Fixed by the user 2026-12-06:** 10%, with at least 2 simulated posts; 5% reported as a sensitivity check.
+      - The event definitions are still a draft.
+    - News is read word for word from `news_injection.md` section 3; 9 news rounds, each followed by a quiet round
+      dated the next day.
+    - Each round every agent has one turn and chooses where to write: TALK for its national feed, TALK_REGIONAL for
+      the regional thread, or nothing. It may also ACT. A second place in the same turn is recorded but not delivered.
+    - A digest shows the 2 most-replied posts of the previous round in each other country's feed. A reply is a later
+      post in that feed by someone else that targets or names the author.
+    - No per-round minimum; memory window 80.
+    - Engine switches `choose_channel`, `trending_per_country` and `quiet_round_next_day`, and the agent field
+      `background`. All are left out of the hash when off, so HS1-HS7A hashes are unchanged; HS6, HS7 and HS7A are
+      now pinned too.
+    - Run with `--preset HS8 --cutoff-stage 9 --free-rounds 0` (18 rounds, 486 calls).
 - **Tools and engine notes:** stage coder `tools/haze_stage_coder.py`, rubric `haze-stage-coding-v3` (v2 checked on
   the four-citizen pilots: two passes agree on anger 92%, stance 93%; v3 only rewords the opening for governments and
   channels; a pass once dropped one agent's code). `research_questions/society/` is separate from the 4-agent engine,
@@ -425,8 +526,10 @@ launched 2026-11-20 (about $20).
   "no provider serves this model anymore"; the `-preview` ID too). New default `google/gemini-3.1-pro-preview` (released
   19 Feb 2026, before the 2026 haze; $2/$12 per M vs $1.25/$10; same 1M context, 65,536 max output, Gemini tokenizer,
   thinking on) in `run_society.py`, `run_cases.py`, `haze_baseline_forecast.py`. Test call answered. Never pool 3.1
-  runs with 2.5 runs; pilot one run and read it in full first. Check whether the 4,096 agent reply cap truncates
-  thinking. Gemini 4 and other models released from Aug 2026 may know the haze; avoid them.
+  runs with 2.5 runs; pilot one run and read it in full first. Reply cap checked 2026-12-06: 8 real agent calls
+  forked from HS7A pilot round 16 (about 20,500 input tokens each, the longest prompts) used 740-1,330 output tokens,
+  397-927 of them thinking, all well under 4,096; $0.054 a call ($0.43 in all). The 2.5 runs hit the cap about once
+  a run. Gemini 4 and other models released from Aug 2026 may know the haze; avoid them.
 - **Never state a resolution goal** to agents; no "must" in setting or trigger. A supplied need ("For you, ...") is
   scenario building, not a goal (user decision).
 - **Read every transcript in full before reporting.** Report unresolved and weak runs, not only good ones. Do not change
@@ -485,7 +588,7 @@ launched 2026-11-20 (about $20).
   research_questions/outputs/<folder>/checkpoints/R01-cutoff.json`. Prints each run's cost.
 - **Haze stage coder:** `python research_questions/tools/haze_stage_coder.py --out <new-id> --folders <run folders>`
   (Sonnet 5.5; one call per stage; refuses an existing `--out`; writes `codes_long.csv`). About $0.20 per 13-agent run.
-- **Tests (246 pass):** `python -m pytest tests/unit/test_conflict_pipeline.py tests/unit/test_research_question_presets.py
+- **Tests (253 pass):** `python -m pytest tests/unit/test_conflict_pipeline.py tests/unit/test_research_question_presets.py
   tests/unit/test_s26_chope_priorities.py tests/unit/test_move_coding_and_label_probe.py tests/unit/test_haze_society.py
   -q --no-cov`. (`pytest --timeout` is blocked by the seleniumbase plugin; use the shell's `timeout`.)
   `test_s26_chope_priorities.py` holds a block per scenario family (faith in biography and setting, no conduct words in

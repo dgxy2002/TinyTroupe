@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 
 from ..scenario_presets.haze_presets import _ROUND_OBSERVATIONS, _TRIGGER
 
@@ -32,6 +33,9 @@ class SocietyAgent:
     initial_observation: str
     biography: str = ""
     age: int | None = None
+    # HS8: background facts about a person's politics and media use (vote, news sources, social-media use), each
+    # sourced in haze_hs8_persona_facts.md. Empty before HS8 (left out of the hash).
+    background: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -86,6 +90,13 @@ class SocietyPreset:
     # with one retry). Both off in HS1-HS6 and then left out of the preset hash.
     agent_actions: bool = False
     min_output_per_round: bool = False
+    # HS8 (user, 2026-12-05/06): one turn a round in which each agent chooses where to write (its national feed with
+    # TALK, the regional thread with TALK_REGIONAL, or neither); a "trending elsewhere" digest of the N most-replied
+    # posts in each other country's feed in the previous round; the second round of each stage is dated the day after
+    # the stage's news. All off before HS8 and then left out of the preset hash.
+    choose_channel: bool = False
+    trending_per_country: int = 0
+    quiet_round_next_day: bool = False
     style: str = (
         "Plain and conversational, the way people write in an online group or feed: short messages, "
         "in English."
@@ -843,3 +854,337 @@ HAZE_SOCIETY_V7A = SocietyPreset(**{
 })
 SOCIETY_PRESETS[HAZE_SOCIETY_V7.preset_id] = HAZE_SOCIETY_V7
 SOCIETY_PRESETS[HAZE_SOCIETY_V7A.preset_id] = HAZE_SOCIETY_V7A
+
+
+# ---- HS8: 27 citizens, no governments, national feeds and a regional thread (user, 2026-12-05/06) ----
+# Design: haze_plan_hs8.md sections 2-3. Governments, companies and international bodies are not agents; what they said
+# and did arrives as news. The news is read, word for word, from news_injection.md (section 3: one bulletin per news
+# round; quiet rounds bring only the next day's date). Eight citizens each in Indonesia, Malaysia and Singapore and three
+# in Brunei (a bystander control). Existing agents keep their facts, apart from where they post; ten are new (Dewi
+# Lestari replaced by an NGO campaigner). Every agent also has background facts on politics and media use (vote, news
+# sources, social-media use), sourced and allocated in haze_hs8_persona_facts.md; none mentions the haze, a
+# neighbouring country or an action. Each round every agent has one turn and chooses where to write (its national feed with TALK, the
+# regional thread with TALK_REGIONAL, or nothing) and may ACT; a digest shows the two most-replied posts of the previous
+# round in each other country's feed. No per-round minimum. Memory window 80. Not run.
+NEWS_INJECTION_PATH = Path(__file__).resolve().parents[1] / "news_injection.md"
+
+
+def read_news_injection(path: Path = NEWS_INJECTION_PATH) -> dict[int, str]:
+    """Round number -> the exact text of its block in section 3 of news_injection.md."""
+
+    text = path.read_text(encoding="utf-8")
+    section = text.split("## 3. The injected text, word for word", 1)[1].split("\n## 4.", 1)[0]
+    blocks = re.findall(r"### Round (\d+) \((news|quiet)\)\s*\n+```\n(.*?)\n```", section, re.S)
+    rounds = {int(n): body for n, _, body in blocks}
+    if sorted(rounds) != list(range(1, 19)):
+        raise ValueError(f"news_injection.md: expected rounds 1-18, found {sorted(rounds)}")
+    return rounds
+
+
+def _iso_date(bulletin: str) -> str:
+    from datetime import datetime as _dt
+
+    match = re.match(r"It is now \w+ (\d{1,2} \w+ \d{4})\.", bulletin)
+    if not match:
+        raise ValueError(f"bulletin does not open with its date: {bulletin[:60]}")
+    return _dt.strptime(match.group(1), "%d %B %Y").date().isoformat()
+
+
+_INJECTED = read_news_injection()
+STAGES_V8 = tuple(
+    Stage(i + 1, _iso_date(_INJECTED[r]), _INJECTED[r], _INJECTED[r]) for i, r in enumerate(range(1, 19, 2))
+)
+
+SETTING_V8 = (
+    "Since August 2026, smoke haze from forest and land fires has drifted across Southeast Asia. This is a "
+    "simulated online society of people in Singapore, Malaysia, Indonesia and Brunei. Each country has a national "
+    "feed where its own people read and post, and there is a regional thread that everyone in the four countries can "
+    "read and post in. Everyone sees the same news. Everyone writes in English."
+)
+
+
+def _feeds(country: str) -> str:
+    return f"You can read and post in the {country} feed and in the regional thread."
+
+
+_V8_NEW = {
+    # ---- Indonesia ----
+    # Replaces Dewi Lestari (user, 2026-12-06: keep 8 Indonesians). The coverage check (plan 2.3) found Indonesian
+    # environmental NGOs the largest group of real reactions with no one in the cast; Dewi overlapped most with others
+    # (Siti for fire-zone parents, Rina for Pontianak).
+    "ID10": SocietyAgent(
+        "ID10", "Maria Simanjuntak", "Indonesia", "citizen",
+        "Indonesian, a campaigner at an environmental NGO in Jakarta",
+        "Do your part for the forests and for people living in the smoke.",
+        "You work full-time as a campaigner for an Indonesian environmental non-governmental organisation based in "
+        "Jakarta, with staff and member groups in Sumatra and Kalimantan; the work includes research on fires and "
+        "land concessions, public campaigns, and meeting officials and members of the House of Representatives. You "
+        "live in East Jakarta and share a rented house with a friend. " + _feeds("Indonesia"),
+        "Sees field reports from colleagues in Kalimantan counting new hotspots.",
+        "You are an Indonesian citizen, Batak, and grew up in Medan, North Sumatra. You speak Indonesian at home. You "
+        "are Protestant.",
+        32,
+    ),
+    "ID7": SocietyAgent(
+        "ID7", "Siti Aminah", "Indonesia", "citizen", "Indonesian, a mother and market trader in Palangka Raya",
+        "Keep your children healthy and your stall earning.",
+        "You sell cakes and snacks from a small stall at a market in Palangka Raya, Central Kalimantan. You live with "
+        "your husband, a construction worker, and your two children, aged 6 and 10. Palangka Raya has had thick smoke "
+        "since August. " + _feeds("Indonesia"),
+        "Sees the smoke so thick this morning that the end of the street has disappeared.",
+        "You are an Indonesian citizen, Banjar, and grew up in Palangka Raya. You speak Banjar and Indonesian at "
+        "home. You are Muslim.",
+        38,
+    ),
+    "ID8": SocietyAgent(
+        "ID8", "Rizky Pratama", "Indonesia", "citizen",
+        "Indonesian, a law student and student union officer in Jakarta",
+        "Keep up with your studies and your work for the student union.",
+        "You study law at a state university in Jakarta and are an officer of its student executive board, which "
+        "holds discussions on public issues and publishes statements on its social media accounts. You live in a "
+        "boarding house near campus; your parents live in Bogor. " + _feeds("Indonesia"),
+        "Sees a hazy sky over the campus and friends sharing photos of smoke in Kalimantan.",
+        "You are an Indonesian citizen, Sundanese, and grew up in Bogor, West Java. You speak Sundanese and "
+        "Indonesian at home. You are Muslim.",
+        21,
+    ),
+    "ID9": SocietyAgent(
+        "ID9", "Fajar Nugroho", "Indonesia", "citizen", "Indonesian, runs a political commentary account in Jakarta",
+        "Keep your audience growing and your income coming in.",
+        "You run a political commentary account on YouTube and X with about 150,000 subscribers and followers; "
+        "advertising and paid appearances bring in part of your income, and you also work part-time for a digital "
+        "marketing agency. In 2024 you volunteered for the Prabowo-Gibran presidential campaign. You live in South "
+        "Jakarta with your wife and your son. " + _feeds("Indonesia"),
+        "Sees comments under your latest video asking what you think about the smoke in Kalimantan.",
+        "You are an Indonesian citizen, Javanese, and grew up in Yogyakarta. You speak Indonesian and Javanese at "
+        "home. You are Muslim.",
+        36,
+    ),
+    # ---- Malaysia ----
+    "MY6": SocietyAgent(
+        "MY6", "Mohd Rosli Hassan", "Malaysia", "citizen",
+        "Malaysian, a Member of Parliament for a Kedah constituency in the opposition coalition",
+        "Look after your constituents through the haze.",
+        "You are a Member of Parliament for a constituency in Kedah, from a party in the opposition coalition, "
+        "Perikatan Nasional; you are not in the government. You can ask ministers questions in Parliament and make "
+        "speeches there, and you post on social media. You live in Alor Setar with your wife; your four children are "
+        "grown up. " + _feeds("Malaysia"),
+        "Sees messages from constituents asking whether schools will close.",
+        "You are a Malaysian citizen, Malay, and grew up in Kedah. You speak Malay at home. You are Muslim.",
+        54,
+    ),
+    "MY7": SocietyAgent(
+        "MY7", "Linda anak Jimbun", "Malaysia", "citizen", "Malaysian, sells produce at a roadside stall near Serian",
+        "Keep your stall earning and your family healthy.",
+        "You sell vegetables, fruit and jungle produce from a roadside stall on the main road near Serian town, "
+        "Sarawak, which you set up every morning. You live in a longhouse near Serian with your husband, who taps "
+        "rubber, and your youngest son; your two older children work in Kuching. " + _feeds("Malaysia"),
+        "Sees smoke hanging over the road and fewer cars stopping at your stall.",
+        "You are a Malaysian citizen, Iban, and grew up in Sri Aman, Sarawak. You speak Iban and Malay at home. You "
+        "are Christian.",
+        45,
+    ),
+    "MY8": SocietyAgent(
+        "MY8", "Wong Kok Leong", "Malaysia", "citizen", "Malaysian, a retired engineer in Kuala Lumpur",
+        "Keep yourself and your wife well and your days occupied.",
+        "You are a retired civil engineer who worked for thirty years on road and drainage projects. You live in "
+        "Cheras, Kuala Lumpur, with your wife; your son and daughter live nearby in Selangor. " + _feeds("Malaysia"),
+        "Sees the haze outside your window on your morning walk.",
+        "You are a Malaysian citizen of Chinese descent and grew up in Ipoh. You speak Cantonese and English at "
+        "home. You are Buddhist.",
+        66,
+    ),
+    # ---- Singapore ----
+    "SG6": SocietyAgent(
+        "SG6", "Lee Siew Lan", "Singapore", "citizen", "Singaporean, a retired hawker in Punggol",
+        "Keep yourself and your grandchildren well.",
+        "You ran a char kway teow stall at a hawker centre for 35 years and retired four years ago. You live in an "
+        "HDB flat in Punggol with your son, his wife and your two grandchildren, and you go to the market and the "
+        "community club most mornings. " + _feeds("Singapore"),
+        "Sees the haze over the blocks from your window this morning.",
+        "You are a Singaporean citizen of Chinese descent and grew up in Geylang. You speak Hokkien and Mandarin at "
+        "home and a little English. You are Taoist.",
+        70,
+    ),
+    "SG7": SocietyAgent(
+        "SG7", "Daniel D'Cruz", "Singapore", "citizen",
+        "Singaporean, a university lecturer in international relations who writes newspaper columns",
+        "Keep up with your teaching, research and writing.",
+        "You are an associate professor of international relations at a university in Singapore and write a monthly "
+        "opinion column for a national newspaper; journalists sometimes ask you for comment. You live in Bukit Timah "
+        "with your wife and your two teenage children. " + _feeds("Singapore"),
+        "Sees your students arriving at class wearing masks.",
+        "You are a Singaporean citizen, Eurasian, and grew up in Katong. You speak English at home. You are "
+        "Catholic.",
+        52,
+    ),
+    "SG8": SocietyAgent(
+        "SG8", "Muhammad Irfan", "Singapore", "citizen", "Singaporean, a young office worker in his first job",
+        "Do well at your new job and keep up with your friends.",
+        "You finished national service and university and started your first job last year, as a junior software "
+        "tester at a technology company. You live in an HDB flat in Woodlands with your parents and your younger "
+        "sister. " + _feeds("Singapore"),
+        "Sees a grey haze over the MRT tracks on the way to work.",
+        "You are a Singaporean citizen, Malay, and grew up in Woodlands. You speak Malay and English at home. You are "
+        "Muslim.",
+        24,
+    ),
+}
+
+# Background facts, one line each, in this order: vote at the last national election, news sources, social-media use.
+# Satisfaction with the government was dropped (user, 2026-12-06: the facts must not skew what agents say; it was the
+# most attitude-like line and matched the vote exactly). Sources and the allocation rule:
+# haze_hs8_persona_facts.md. Draft for the user's review.
+_ID_PRES = "In the 2024 presidential election you voted for Prabowo Subianto and Gibran Rakabuming Raka."
+_ID_ANIES = "In the 2024 presidential election you voted for Anies Baswedan and Muhaimin Iskandar."
+_ID_GANJAR = "In the 2024 presidential election you voted for Ganjar Pranowo and Mahfud MD."
+_ID_NONE = "You did not vote in the 2024 presidential election."
+_BN_NO_VOTE = "Brunei has no general elections."
+
+BACKGROUND_V8 = {
+    # ---- Indonesia ----
+    # takes Dewi Lestari's place in the seeded draw (same position, so the same vote), news and use set to fit
+    "ID10": (_ID_NONE,
+             "You get most of your news from Tempo, Mongabay and X.",
+             "You post on X and Instagram for your organisation and on your own account."),
+    "ID7": (_ID_PRES,
+            "You get most of your news from Facebook and your neighbourhood WhatsApp group.",
+            "You sometimes comment on Facebook posts."),
+    "ID3": (_ID_ANIES,
+            "You get most of your news from television and from talk at the mill and the mosque.",
+            "You use WhatsApp for family and work."),
+    "ID1": (_ID_ANIES,
+            "You get most of your news from TikTok and from your drivers' WhatsApp groups.",
+            "You post short videos and comments on TikTok and Facebook several times a week."),
+    "ID5": (_ID_PRES,
+            "You get most of your news from the Kompas.com and Tempo websites.",
+            "You post on Instagram for the legal aid institute and sometimes on your own account."),
+    "ID8": (_ID_GANJAR,
+            "You get most of your news from X, Instagram and the Tempo website.",
+            "You post on X and Instagram most days, on your own account and the student board's."),
+    "ID6": (_ID_PRES,
+            "You get most of your news from Kompas and detik.com, and from briefings by your staff.",
+            "Your staff help you post on Instagram and Facebook several times a week."),
+    "ID9": (_ID_PRES,
+            "You get most of your news from X, YouTube and online news sites.",
+            "You post on YouTube and X every day for your 150,000 subscribers and followers."),
+    # ---- Malaysia ----
+    "MY1": ("In the 2022 general election you voted for Pakatan Harapan.",
+            "You get most of your news from the TV3 evening news and TikTok.",
+            "You read social media and share posts in your family WhatsApp group."),
+    "MY2": ("In the 2022 general election you voted for Pakatan Harapan.",
+            "You get most of your news from The Star online and the Sin Chew Daily newspaper.",
+            "You comment in Facebook groups for tour operators."),
+    "MY3": ("You did not vote in the 2022 general election.",
+            "You get most of your news from Malaysiakini, The Star and X.",
+            "You post on X and Instagram for your organisation and on your own account."),
+    "MY4": ("In the 2022 general election you stood and won for Gabungan Parti Sarawak.",
+            "You get most of your news from the Borneo Post and The Star.",
+            "Your staff help you post on Facebook several times a week."),
+    "MY5": ("In the 2022 general election you voted for Barisan Nasional.",
+            "You get most of your news from news creators on TikTok and Instagram.",
+            "You post videos on TikTok and Instagram several times a week for 300,000 followers."),
+    "MY6": ("In the 2022 general election you stood and won for Perikatan Nasional.",
+            "You get most of your news from Astro Awani, Sinar Harian and Harian Metro.",
+            "You post on Facebook and TikTok several times a week."),
+    "MY7": ("In the 2022 general election you voted for Perikatan Nasional.",
+            "You get most of your news from the television news and Facebook.",
+            "You mostly read Facebook."),
+    "MY8": ("You did not vote in the 2022 general election.",
+            "You read Malaysiakini and The Star online every day and watch political commentators on YouTube.",
+            "You often comment under news articles online."),
+    # ---- Singapore ----
+    "SG1": ("In the 2025 general election you voted for the opposition candidates in your constituency.",
+            "You get most of your news from CNA, Mothership and the evening television news.",
+            "You mostly read Facebook."),
+    "SG2": ("In the 2025 general election you voted for the People's Action Party.",
+            "You get most of your news from The Straits Times app and Instagram.",
+            "You post updates about your business on Instagram and sometimes comment."),
+    "SG3": ("In the 2025 general election you voted for the People's Action Party.",
+            "You get most of your news from The Straits Times and CNA websites and Instagram.",
+            "You post on Instagram for your campaign group and sometimes on your own account."),
+    "SG4": ("In the 2025 general election you stood and won as an opposition candidate.",
+            "You get most of your news from The Straits Times and CNA.",
+            "You post on Facebook and Instagram several times a week."),
+    "SG5": ("In the 2025 general election you voted for the opposition candidates in your constituency.",
+            "You get most of your news from CNA, Mothership and Reddit.",
+            "You post several times a day for your 200,000 followers."),
+    "SG6": ("In the 2025 general election you voted for the People's Action Party.",
+            "You get most of your news from the Channel 8 evening news and messages forwarded in WhatsApp groups.",
+            "You share messages in your family and friends' WhatsApp groups and read Facebook."),
+    "SG7": ("In the 2025 general election you voted for the People's Action Party.",
+            "You get most of your news from the print Straits Times, CNA and international news sites.",
+            "You post on LinkedIn and X now and then, mostly links to your columns."),
+    "SG8": ("In the 2025 general election you voted for the People's Action Party.",
+            "You get most of your news from Reddit, TikTok and Mothership.",
+            "You often comment on Reddit."),
+    # ---- Brunei ----
+    "BN1": (_BN_NO_VOTE, "You get most of your news from the Borneo Bulletin online and Instagram.",
+            "You read Instagram and share posts in WhatsApp groups."),
+    "BN2": (_BN_NO_VOTE, "You get most of your news from the RTB television news and WhatsApp groups.",
+            "You mostly use WhatsApp groups."),
+    "BN5": (_BN_NO_VOTE, "You get most of your news from Instagram and the Borneo Bulletin online.",
+            "You post on Instagram most days for 15,000 followers."),
+}
+
+
+def _v8_agents(with_background: bool = True) -> dict[str, SocietyAgent]:
+    base = {**AGENTS_V7, **_V8_NEW}
+
+    def place(aid: str) -> SocietyAgent:
+        agent = base[aid]
+        text = agent.private_knowledge
+        old = _in_group_and_feed(agent.country)
+        if aid not in _V8_NEW:
+            assert text.count(old) == 1, aid
+            text = text.replace(old, _feeds(agent.country))
+        return SocietyAgent(**{**asdict(agent), "private_knowledge": text,
+                               "background": BACKGROUND_V8[aid] if with_background else ()})
+
+    order = ["ID10", "ID7", "ID3", "ID1", "ID5", "ID8", "ID6", "ID9",
+             "MY1", "MY2", "MY3", "MY4", "MY5", "MY6", "MY7", "MY8",
+             "SG1", "SG2", "SG3", "SG4", "SG5", "SG6", "SG7", "SG8",
+             "BN1", "BN2", "BN5"]
+    return {aid: place(aid) for aid in order}
+
+
+AGENTS_V8 = _v8_agents()
+_V8_FEEDS = (
+    ("id_feed", "Indonesia feed", "Indonesia", AGENTS_V8, "ID"),
+    ("my_feed", "Malaysia feed", "Malaysia", AGENTS_V8, "MY"),
+    ("sg_feed", "Singapore feed", "Singapore", AGENTS_V8, "SG"),
+    ("bn_feed", "Brunei feed", "Brunei", AGENTS_V8, "BN"),
+)
+CHANNELS_V8 = tuple(
+    Channel(cid, name, f"the national feed where people in {country} read and post",
+            tuple(aid for aid in agents if aid.startswith(prefix)))
+    for cid, name, country, agents, prefix in _V8_FEEDS
+) + (
+    Channel("regional_thread", "regional thread",
+            "a regional thread that everyone in Singapore, Malaysia, Indonesia and Brunei can read and post in",
+            tuple(AGENTS_V8)),
+)
+
+HAZE_SOCIETY_V8 = SocietyPreset(
+    preset_id="HS8",
+    title="2026 Southeast Asian haze: 27 citizens, no governments, national feeds and a regional thread",
+    setting=SETTING_V8,
+    agents=AGENTS_V8,
+    channels=CHANNELS_V8,
+    stages=STAGES_V8,
+    memory_lookback=80,
+    date_every_round=True,
+    agent_actions=True,
+    choose_channel=True,
+    trending_per_country=2,
+    quiet_round_next_day=True,
+)
+# Ablation (plan 2.1 rule 3): the same society without the background facts on politics and media use.
+HAZE_SOCIETY_V8_NOFACTS = SocietyPreset(**{
+    **{name: getattr(HAZE_SOCIETY_V8, name) for name in HAZE_SOCIETY_V8.__dataclass_fields__},
+    "preset_id": "HS8-nofacts",
+    "title": "HS8 without the background facts on politics and media use (ablation)",
+    "agents": _v8_agents(with_background=False),
+})
+SOCIETY_PRESETS[HAZE_SOCIETY_V8.preset_id] = HAZE_SOCIETY_V8
+SOCIETY_PRESETS[HAZE_SOCIETY_V8_NOFACTS.preset_id] = HAZE_SOCIETY_V8_NOFACTS

@@ -477,3 +477,200 @@ def test_hs7a_acts_reach_the_channel_and_government_acts_become_news(fake_agents
     assert "(did) orders more firefighters" in judge.gov_lines(t, 1, N7["ID-G"], "v3")
     assert set(judge.V3_GOV_DIMENSIONS) == {"anticipation", "tone", "specificity", "cooperation", "conflict"}
     assert '"did"' in judge.rubric("v3") and '"did"' in judge.gov_rubric("v3") and '"did"' not in judge.rubric("v2")
+
+
+# ---------------- HS8 (user, 2026-12-05/06): 27 citizens, no governments, chosen place, trending digest
+HS8, HS8X = SOCIETY_PRESETS["HS8"], SOCIETY_PRESETS["HS8-nofacts"]
+N8 = {aid: a.name for aid, a in HS8.agents.items()}
+
+
+def test_hs6_to_hs7a_hashes_match_their_runs():
+    # recorded in outputs/society-hs6-e2e1 and society-hs7a-pilot1 / -e2e3 transcripts (provenance.preset_sha256)
+    assert engine.preset_sha256(SOCIETY_PRESETS["HS6"]) == "04f060c3445025accbaa7d87fc6ca61b85e1fd91f5ec483a1c8af7f8e3fc5788"
+    assert engine.preset_sha256(SOCIETY_PRESETS["HS7"]) == "75ccfc5d31246c12ddb52a6580feb1965416143c9ae65fafb43c034b24bf3072"
+    assert engine.preset_sha256(SOCIETY_PRESETS["HS7A"]) == "5018921fd25bb4b45a758e06b326e7b546401bdc32296e65302a9d479ef3f13b"
+
+
+def test_hs8_cast_and_channels():
+    countries = {}
+    for aid, agent in HS8.agents.items():
+        countries.setdefault(agent.country, []).append(aid)
+    assert {c: len(v) for c, v in countries.items()} == {"Indonesia": 8, "Malaysia": 8, "Singapore": 8, "Brunei": 3}
+    assert all(a.kind == "citizen" for a in HS8.agents.values())
+    assert not {"Andreas Wijaya", "Hazwan Ali", "Pengiran Azmi", "Dewi Lestari"} & set(N8.values())
+    assert "environmental non-governmental organisation" in HS8.agents["ID10"].private_knowledge
+    # existing agents keep every fact except where they post (and gain the background facts)
+    hs7 = SOCIETY_PRESETS["HS7"].agents
+    for aid, agent in HS8.agents.items():
+        assert f"You can read and post in the {agent.country} feed and in the regional thread." in agent.private_knowledge
+        assert "public regional feed" not in agent.private_knowledge
+        assert "You are in the" not in agent.private_knowledge
+        if aid in hs7:
+            old = hs7[aid]
+            assert (agent.name, agent.role, agent.immediate_priority, agent.initial_observation, agent.biography,
+                    agent.age) == (old.name, old.role, old.immediate_priority, old.initial_observation, old.biography,
+                                   old.age)
+            assert agent.private_knowledge == old.private_knowledge.replace(
+                f"You are in the {old.country} group and you read and post in the public regional feed.",
+                f"You can read and post in the {old.country} feed and in the regional thread.")
+    banned = re.compile(r"\b(must|should|oppose|opposes|criticise|boycott|protest|petition|sue|lawsuit|demand)\b", re.I)
+    for aid, agent in HS8.agents.items():
+        if aid in hs7:
+            continue
+        text = " ".join([agent.role, agent.immediate_priority, agent.private_knowledge, agent.initial_observation])
+        assert not banned.search(text), (aid, banned.search(text).group(0))
+    channels = {c.channel_id: c for c in HS8.channels}
+    assert set(channels) == {"id_feed", "my_feed", "sg_feed", "bn_feed", "regional_thread"}
+    assert len(channels["regional_thread"].speakers) == 27
+    for cid, country in (("id_feed", "Indonesia"), ("my_feed", "Malaysia"), ("sg_feed", "Singapore"), ("bn_feed", "Brunei")):
+        assert {HS8.agents[a].country for a in channels[cid].speakers} == {country}
+        assert not channels[cid].readers and not channels[cid].hidden_readers
+    assert HS8.memory_lookback == 80 and HS8.agent_actions and HS8.choose_channel and not HS8.min_output_per_round
+    assert HS8.trending_per_country == 2 and HS8.quiet_round_next_day and not HS8.governments_private_talk
+    # parts of names used to count replies are unique in the cast
+    keys = [k for name in N8.values() for k in engine.name_keys(name)[1:]]
+    assert len(keys) == len(set(keys))
+
+
+def test_hs8_background_facts_are_facts_only():
+    for aid, agent in HS8.agents.items():
+        assert len(agent.background) == 3, aid
+        text = " ".join(agent.background)
+        text = text.replace("Brunei has no general elections.", "")
+        assert not re.search(r"\b(haze|smoke|fires?|burn\w*|PSI|air|Indonesia|Malaysia|Singapore|Brunei)\b", text), (aid, text)
+        assert not re.search(r"\b(must|should|boycott|protest|petition|blame|demand|oppose)\b", text, re.I), aid
+    # votes follow the real shares; no attitude lines (satisfaction dropped 2026-12-06 so the facts do not skew output)
+    def count(country, phrase):
+        return sum(phrase in " ".join(a.background) for a in HS8.agents.values() if a.country == country)
+    assert count("Indonesia", "voted for Prabowo") == 4 and count("Singapore", "People's Action Party") == 5
+    assert count("Malaysia", "Pakatan Harapan") == 2 and count("Malaysia", "Perikatan Nasional") == 2
+    assert not any(re.search(r"satisf|trust|rarely|do not post", " ".join(a.background)) for a in HS8.agents.values())
+    # the ablation differs only in the facts, and HS8 differs from it
+    assert [a.background for a in HS8X.agents.values()] == [()] * 27
+    assert all(HS8.agents[aid].private_knowledge == a.private_knowledge for aid, a in HS8X.agents.items())
+    assert engine.preset_sha256(HS8) != engine.preset_sha256(HS8X)
+
+
+def test_hs8_news_is_news_injection_word_for_word():
+    from research_questions.society.haze_society import read_news_injection
+
+    injected = read_news_injection()
+    assert [s.news for s in HS8.stages] == [injected[r] for r in range(1, 19, 2)]
+    # quiet rounds: the engine's date line equals the quiet block
+    for r in range(2, 19, 2):
+        assert f"It is now {engine.round_date(HS8, r)}." == injected[r]
+    # no item dated after its round's date
+    months = {"August": 8, "September": 9, "October": 10, "November": 11}
+    for stage in HS8.stages:
+        y, m, d = map(int, stage.date.split("-"))
+        # the Grand Prix's scheduled dates (round 5) are a fixture, not an event
+        news = stage.news.replace("(9 to 11 October)", "")
+        for day, month in re.findall(r"\b(\d{1,2}) (August|September|October|November)\b", news):
+            assert (months[month], int(day)) <= (m, d), (stage.date, day, month)
+    # no cast-type actor as the source (news_injection.md section 4); research reports by Greenpeace, Pantau Gambut
+    # and WALHI and "Parliament" as a place are allowed
+    words = re.compile(r"\b(MP|Member of Parliament|NGO campaign|protest|petition|boycott|lawsuit|class action|netizens|"
+                       r"former minister|adviser)\b", re.I)
+    for stage in HS8.stages:
+        assert not words.search(stage.news), (stage.date, words.search(stage.news).group(0))
+
+
+def test_hs8_trending_counts_replies_mechanically():
+    def post(turn, agent, content, target=None, channel="my_feed", rnd=3, **extra):
+        return {"round": rnd, "turn": turn, "agent": agent, "type": "TALK", "content": content, "target": target,
+                "channel": channel, **extra}
+
+    events = [
+        post(1, "Farhana", "first"),
+        post(2, "Lim Chee Keong", "second"),
+        post(3, "Wong Kok Leong", "Chee Keong, I agree"),          # names Lim (part of the name)
+        post(4, "Aina Rahman", "yes", target="Wong Kok Leong"),   # addressed to Wong
+        post(5, "Farhana", "Farhana here again, Chee Keong too"),  # self-mention does not count; Lim +1
+        post(6, "Hafiz Zulkifli", "x", channel="regional_thread"),
+        post(7, "Mohd Rosli Hassan", "Rosli says hi to Aina", accepted=False),  # not delivered: ignored
+        post(8, "Linda anak Jimbun", "anak", rnd=2),             # another round
+    ]
+    top = engine.trending(events, 3, "my_feed", 2)
+    assert [(e["agent"], e["replies"]) for e in top] == [("Lim Chee Keong", 2), ("Wong Kok Leong", 1)]
+    # ties go to the earlier post, and the digest keeps posting order
+    assert [e["turn"] for e in engine.trending(events, 3, "my_feed", 3)] == [1, 2, 3]
+    assert engine.trending(events, 3, "bn_feed", 2) == []
+
+
+def test_hs8_full_run_choice_digest_and_acts(fake_agents, monkeypatch, tmp_path):
+    world, people = build_world(HS8)
+    faculty = people["SG1"]._mental_faculties[0].actions_definitions_prompt()
+    assert "TALK_REGIONAL" in faculty and "ACT" in faculty
+    assert people["SG1"]._persona["background_facts"] == [engine.BACKGROUND_NOTE, *HS8.agents["SG1"].background]
+    assert "background_facts" not in build_world(SOCIETY_PRESETS["HS7A"])[1]["SG1"]._persona
+    reset_simulation_state()
+
+    def act(self, return_actions=False, **kwargs):
+        fake_agents["n"] += 1
+        name = self.name
+        self._fake = [{"type": "THINK", "content": "plan"}]
+        if name == N8["MY3"]:      # regional first, then a national message (not delivered) and an act
+            self._fake += [{"type": "TALK_REGIONAL", "content": f"to everyone from {name}", "target": ""},
+                           {"type": "TALK", "content": "to Malaysians only", "target": ""},
+                           {"type": "ACT", "content": "I share a petition link", "target": ""}]
+        elif name == N8["BN2"]:    # silent
+            pass
+        elif name == N8["MY8"]:    # replies to Lim by name in the Malaysia feed (Wong speaks after Lim in round 1)
+            self._fake += [{"type": "TALK", "content": "Chee Keong, same here", "target": ""}]
+        else:
+            self._fake += [{"type": "TALK", "content": f"hi from {name}", "target": ""}]
+        self._fake += [{"type": "DONE", "content": ""}]
+        return [{"action": a} for a in self._fake]
+
+    monkeypatch.setattr(TinyPerson, "act", act)
+    transcript = run_society(preset=HS8, run_id="H01", output_dir=tmp_path, cutoff_stage=9, free_rounds=0,
+                             simulation_model="m")
+    events = transcript["events"]
+    assert transcript["run"]["rounds"] == 18 and fake_agents["n"] == 27 * 18
+    talks = [e for e in events if e["type"] == "TALK"]
+    # one turn each a round: 26 speakers deliver one message, MY3 a second that is not delivered
+    assert [sum(1 for e in talks if e["round"] == r and e.get("accepted", True)) for r in (1, 18)] == [26, 26]
+    mine = [e for e in talks if e["agent"] == N8["MY3"] and e["round"] == 1]
+    assert [(e["channel"], e.get("accepted", True), e.get("via")) for e in mine] == [
+        ("regional_thread", True, "TALK_REGIONAL"), ("my_feed", False, None)]
+    deliveries = [d for d in transcript["deliveries"] if d["round"] == 1]
+    regional = next(d for d in deliveries if d["source"] == N8["MY3"] and not d.get("act"))
+    assert regional["channel"] == "regional_thread" and len(regional["recipients"]) == 26
+    act_record = next(d for d in deliveries if d["source"] == N8["MY3"] and d.get("act"))
+    assert act_record["channel"] == "regional_thread" and act_record["accepted"]
+    national = next(d for d in deliveries if d["source"] == N8["SG1"])
+    assert national["channel"] == "sg_feed" and set(national["recipients"]) == {N8[a] for a in HS8.agents
+                                                                                 if a.startswith("SG") and a != "SG1"}
+    assert not any(d["source"] == N8["BN2"] for d in transcript["deliveries"])
+    # news on odd rounds, the next day's date on even rounds
+    obs = {e["round"]: e["content"] for e in events if e["type"] == "OBSERVE"}
+    assert obs[1] == HS8.stages[0].news and obs[2] == "It is now Saturday 5 September 2026."
+    assert obs[17] == HS8.stages[8].news and obs[18] == "It is now Tuesday 17 November 2026."
+    # trending from round 2: Lim's post (one reply) and the earliest other post, in posting order
+    trend = transcript["round_records"][1]["trending"]
+    assert [(t["agent"], t["replies"]) for t in trend["my_feed"]] == [(N8["MY1"], 0), (N8["MY2"], 1)]
+    assert len(trend["my_feed"]) == 2 and transcript["round_records"][0]["trending"] == {}
+    assert not any(e["type"] == "TRENDING" for e in events if e["round"] == 1)
+    md = (tmp_path / "transcripts" / "H01.md").read_text(encoding="utf-8")
+    assert "### regional thread" in md and "(not delivered: one place per turn)" in md and "Trending from the" in md
+    # the stage coder reads 9 stages and skips the undelivered message
+    run = haze_stage_coder.load_run(str(tmp_path / "transcripts" / "H01.json"))
+    assert len(run["agents"]) == 27 and [s["first_round"] for s in run["stages"]] == list(range(1, 19, 2))
+    assert not any(e["content"] == "to Malaysians only" for e in run["events"])
+
+
+def test_hs8_digest_and_cue_reach_each_agent(fake_agents, tmp_path):
+    world, people = build_world(HS8)
+    cue = engine._choice_cue(world, "bn_feed", N8["BN1"], True)
+    assert "Brunei feed with TALK" in cue and N8["BN5"] in cue and N8["SG1"] not in cue and "TALK_REGIONAL" in cue
+    assert "governments" not in json.dumps(world.agents[0]._mental_state.get("context", ""))
+    # both extra actions render level with the template's own actions (TinyTroupe indents faculty text)
+    prompt = people["BN1"].generate_agent_system_prompt()
+    assert "\n  - TALK_REGIONAL: you can write" in prompt and "\n  - ACT: you can do" in prompt
+    assert '"background_facts"' in prompt and "do not say what you think" in prompt
+    reset_simulation_state()
+    run_society(preset=HS8, run_id="H02", output_dir=tmp_path, cutoff_stage=1, free_rounds=0, simulation_model="m")
+    state = json.loads((tmp_path / "transcripts" / "H02.json").read_text(encoding="utf-8"))
+    digest = [e for e in state["events"] if e["type"] == "TRENDING"]
+    assert {e["round"] for e in digest} == {2} and {e["channel"] for e in digest} == {"id_feed", "my_feed", "sg_feed",
+                                                                                       "bn_feed"}
