@@ -2,7 +2,8 @@
 
 Status:
 - **The threshold (section 2) was fixed by the user on 2026-12-06.**
-- The event checklist (section 1) is a draft.
+- **The event checklist (section 1) was fixed by the user on 2026-12-06,** unchanged from the draft committed in
+  a584d45, before the HS8 pilot.
 
 Both parts are to be fixed before the HS8 pilot, so that no definition can be changed
 after seeing what the simulation produced (plan section 5.2). Nothing has been run.

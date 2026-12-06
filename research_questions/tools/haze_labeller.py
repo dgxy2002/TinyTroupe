@@ -121,13 +121,15 @@ def _call(model: str, prompt: str, batch: list[dict]) -> tuple[list | None, floa
     return got, usage.get("cost") or 0, usage
 
 
-def label(name: str, model: str, pass_id: str, workers: int = 1, resume: bool = False) -> None:
+def label(name: str, model: str, pass_id: str, workers: int = 1, resume: bool = False,
+          d: Path | None = None) -> None:
     """Label every item. With --resume, items already in the label file are skipped (to fill batches that failed).
-    A batch that fails three times is logged and skipped, so a resume can fill it."""
+    A batch that fails three times is logged and skipped, so a resume can fill it. `d` overrides the folder (HS8
+    simulated posts are labelled in research_questions/outputs/<name>/ by haze_hs8_score.py)."""
     import threading
     from concurrent.futures import ThreadPoolExecutor
 
-    d = out_dir(name)
+    d = d or out_dir(name)
     items = [json.loads(l) for l in open(d / "items.jsonl", encoding="utf-8")]
     path = d / f"labels_{model.split('/')[-1]}_{pass_id}.jsonl"
     done = set()

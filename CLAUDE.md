@@ -336,7 +336,8 @@ run to "indications that foreign companies were involved"; about 25 government m
       the false-alarm rule, and the present threshold.
       - From the real labels, 5% marks 36% of cells present and 10% marks 15%.
       - **Fixed by the user 2026-12-06:** 10%, with at least 2 simulated posts; 5% reported as a sensitivity check.
-      - The event definitions are still a draft.
+      - The event definitions were fixed 2026-12-06 as committed in a584d45. A later change needs a new version and
+        a re-score of every run, reported as post hoc.
     - News is read word for word from `news_injection.md` section 3; 9 news rounds, each followed by a quiet round
       dated the next day.
     - Each round every agent has one turn and chooses where to write: TALK for its national feed, TALK_REGIONAL for
@@ -348,6 +349,53 @@ run to "indications that foreign companies were involved"; about 25 government m
       `background`. All are left out of the hash when off, so HS1-HS7A hashes are unchanged; HS6, HS7 and HS7A are
       now pinned too.
     - Run with `--preset HS8 --cutoff-stage 9 --free-rounds 0` (18 rounds, 486 calls).
+  - **HS8 pilot (2026-12-06, user: "lets start the first run"; `outputs/society-hs8-pilot1`, Gemini 3.1 Pro, commit
+    a584d45; read in full, thoughts at R7/R11/R13/R17):** $28.37 run (estimate revised mid-run to $24-30) + $0.58
+    scoring. Scoring tool `tools/haze_hs8_score.py` (`items` / `label` / `events` / `report`; event coder
+    `haze-hs8-events-v1`, prompt written before the output was seen except rounds 1-2); scores and my hand check in
+    `outputs/hs8-score-pilot1/` (`report.md`, `check.md`). 392 posts, 26 acts, 0 undelivered, 76 of 486 turns
+    silent, echo 19%. Checklist: yes 4 (MY4 MP law call R2 early; ID3 Rina's compensation claims R3 on time; SG1
+    collecting CC masks R9, borderline; SG2 campaign-group evidence package R6 early, borderline), partly 2 (MY2,
+    SG3), no 6 (boycott, MY protest, apology mockery, ID apology, ID protests, ID mutual aid); coder passes agree on
+    all 12. False alarms: 4 kinds, mainly a cross-border NGO evidence dossier (maps + medical records to MPs in three
+    countries) that became the run's storyline. Hostility towards Indonesia almost nil (1 post; real 4-36%); nobody
+    blamed the Indonesian government (real present in 8 of 9 SG windows, 7 of 9 MY); blame went to companies (many
+    false-alarm cells); worry higher and anger lower than real. Prabowo's threats, gas cut and pilgrim warning called
+    "noise" or ignored. **Nobody posted in the Indonesia feed in any round** (all Indonesian talk in the regional
+    thread; Maria opened R1 there and the rest followed). Brunei fits its fixed expectations (worry early, relief at
+    rain R11/R17, no hostility) and went silent R13-R16.
+  - **HS8 runs 2 and 3 (2026-12-06, user: "ok run the 2 runs"; `outputs/society-hs8-e2e2`, `-e2e3`, run in parallel,
+    no errors; both read in full, thoughts at R7/R11/R13/R17).**
+    - Cost: $28.59 + $28.90 for the runs, $0.63 + $0.59 for scoring; $87.66 for all three runs.
+    - Scores are per run in `outputs/hs8-score-e2e2`, `-e2e3`, each with a `check.md`. All runs are named R01, so
+      never combine score folders.
+    - Three-run tables: `tools/haze_hs8_runs_table.py --scores ... --out hs8-summary-3runs` (checked to reproduce
+      the pilot). Summary `haze_hs8_results_summary.md` now covers 3 runs.
+    - Pooled anger 20% (13/29/17) vs real 42%; worry 28% vs 8%; hostility 0% (4 posts in all) vs 14%.
+    - Checklist, yes/partly/no: pilot 4/2/6, run 2 3/5/4, run 3 5/1/6.
+      - Every run: MY4 MP law call (early), SG2 campaign (early), SG1 masks (borderline), "oxygen" criticised and
+        never mocked.
+      - No run: boycott of Indonesian products, a protest, an Indonesian apology, a measure against Indonesia.
+    - Nobody blames the Indonesian government (0 rounds, 3 runs); simulated Malaysians blame their own government.
+    - The Indonesia feed is empty in all 3 runs. The Malaysia feed holds 8 posts in runs 1-2 and 50 in run 3.
+    - False alarms 4/5/2. Storylines: dossier (pilot), "emergency relief cash" campaign (run 2), safe rooms (run 3,
+      real only in Indonesia).
+    - Run 2: Fajar (ID online voice) backs the gas cut and calls Malaysia hypocritical; his thoughts call it
+      engagement strategy. This is the only nationalist citizen line so far.
+    - My marks differ from the coder in two places, flagged in the check files with the coder's marks kept: run 2 SG3
+      (borderline partly by the pilot's standard) and run 3 MY1 (borderline partly).
+    - Labeller scale (user asked): 1 = none on every 1-5 dimension, never 0. Mean levels start at 1.0. % = share of
+      relevant posts scoring 3+, so a post with no anger counts towards the total but not the share. Irrelevant
+      posts are left out.
+    - **Status:** results reported to the user 2026-12-06; next step not chosen; no further HS8 runs without the
+      user's go-ahead.
+    - **On another device:**
+      - The real side of every HS8 table needs `research_news_sources/youtube/label-full-v1/` (gitignored; raw
+        comments, delete by 4 Jan 2027). Without it, `haze_hs8_score.py report` and `haze_hs8_runs_table.py` cannot
+        run. The finished tables (`outputs/hs8-summary-3runs/tables.md`, each `report.md`) are plain files and can be
+        read anywhere.
+      - The scratchpad helper that dumped thoughts at key rounds was not kept. It read `transcripts/R01.json` events
+        with type THINK, by round.
 - **Tools and engine notes:** stage coder `tools/haze_stage_coder.py`, rubric `haze-stage-coding-v3` (v2 checked on
   the four-citizen pilots: two passes agree on anger 92%, stance 93%; v3 only rewords the opening for governments and
   channels; a pass once dropped one agent's code). `research_questions/society/` is separate from the 4-agent engine,
@@ -442,7 +490,11 @@ so always use fresh experiment IDs.
 **Git:** the user commits and pushes themselves (never push; stage by name). Commits: `77850e8` (2026-11-20 work),
 `645e246` (haze society work to about 2026-11-25). On 2026-11-27 the user committed and pushed the rest of the haze
 work through HS6 runs 4-5 and the seven-dimension summary (see `git log` for the hash); check `git status` for anything
-newer.
+newer. Since `a584d45` (HS8 build), the following was not yet committed as of 2026-12-06:
+- modified: `CLAUDE.md`, `haze_hs8_scoring_rules.md`, `tools/haze_labeller.py` (adds the `d=` folder override);
+- new: `haze_hs8_results_summary.md`, `tools/haze_hs8_score.py`, `tools/haze_hs8_runs_table.py`;
+- new output folders: `society-hs8-pilot1`, `-e2e2`, `-e2e3`, `hs8-score-pilot1`, `-e2e2`, `-e2e3` and
+  `hs8-summary-3runs`.
 
 **Background reading already done** (summaries in the log, "Wenxuan Zhang papers"): *Beyond Alignment* (explicit
 culture prompts never reach human value diversity; interaction reduces it), *Multilingual Agent-Based World Modeling*
