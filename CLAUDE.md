@@ -371,6 +371,11 @@ run to "indications that foreign companies were involved"; about 25 government m
       never combine score folders.
     - Three-run tables: `tools/haze_hs8_runs_table.py --scores ... --out hs8-summary-3runs` (checked to reproduce
       the pilot). Summary `haze_hs8_results_summary.md` now covers 3 runs.
+    - Charts (user, 2026-12-06): `tools/haze_hs8_plots.py --scores ... --out research_questions/figures/hs8`
+      (refuses an existing folder) draws simulated vs real lines per dimension (pooled, then SG/MY/ID/BN), blame
+      grids per country (real vs runs with it, by round) and the 12-event grid. They are embedded in the summary's
+      "Charts" section. The real side needs the gitignored label folder. `--data-only` writes the values as CSV
+      instead (`figures/hs8_data/`: lines, blamed, did; run1 = pilot; `AVG` rows = plain mean of SG, MY, ID, `POOL` = posts pooled).
     - Pooled anger 20% (13/29/17) vs real 42%; worry 28% vs 8%; hostility 0% (4 posts in all) vs 14%.
     - Checklist, yes/partly/no: pilot 4/2/6, run 2 3/5/4, run 3 5/1/6.
       - Every run: MY4 MP law call (early), SG2 campaign (early), SG1 masks (borderline), "oxygen" criticised and
@@ -394,8 +399,29 @@ run to "indications that foreign companies were involved"; about 25 government m
         comments, delete by 4 Jan 2027). Without it, `haze_hs8_score.py report` and `haze_hs8_runs_table.py` cannot
         run. The finished tables (`outputs/hs8-summary-3runs/tables.md`, each `report.md`) are plain files and can be
         read anywhere.
+      - **The comments stay gitignored and are copied by hand (decided 2026-12-08).** The user asked to track them,
+        but the fork `dgxy2002/TinyTroupe` is public and GitHub cannot make a fork private. Pushing would publish
+        commenters' text and `author_channel_id` (personal data; YouTube API terms limit sharing). A later history
+        rewrite would not remove copies in clones, forks, the fork network's shared storage or public archives.
+        The rule was removed, then restored the same day; nothing was committed. Options offered, not chosen:
+        a new private (non-fork) repo, or a stripped copy (labels, dates, IDs; no text or channel ID) in the fork.
+      - Copy by hand over a private route (USB or private cloud folder, not a shared link), keeping the same paths:
+        `research_news_sources/youtube/` (12 MB, essential: raw comments, `label-full-v1/` labels, candidate and
+        relevance files); `.env` (keys; own machines only); `research_news_sources/_fulltext/` (35 MB, useful,
+        copyrighted, not needed for the tables); `research_questions/outputs/*/checkpoints/` (162 MB, optional, only
+        to resume or fork a run). Skip the `.log` files, `test-report.html`, `test-results.xml`,
+        `tinytroupe.*.log`; `research_news_sources/reddit/` is empty. The 4 Jan 2027 deletion (or refresh through the
+        API) applies to every copy.
       - The scratchpad helper that dumped thoughts at key rounds was not kept. It read `transcripts/R01.json` events
         with type THINK, by round.
+- **Visual demo "Haze Town" (2026-12-08, user: playful look):** `research_questions/demo/index.html` replays one run
+  (pixel islands for SG/MY/ID/BN, a pier as the regional square, 27 figures with role icons, thought cloud then post or
+  action or silence, news card each round, feeds panel, timeline with highlight rounds R3/R7/R9/R13/R17, chart of
+  simulated vs real % per dimension and country). Data file built by `demo/export_demo_data.py --run <run> --scores
+  <score folder> --lines-run <n> --out demo/data/<name>.js` (no model calls; real side only from `lines.csv`
+  aggregates, never comment text). Haze level and rain per round are hand-set illustrations from each bulletin
+  (`HAZE`, `RAIN`, `HEADLINES` in the script). Opens straight from disk. Checked in headless Chrome, no console errors.
+  MP4 not made yet (screen-record, or render frames with Playwright plus ffmpeg).
 - **Tools and engine notes:** stage coder `tools/haze_stage_coder.py`, rubric `haze-stage-coding-v3` (v2 checked on
   the four-citizen pilots: two passes agree on anger 92%, stance 93%; v3 only rewords the opening for governments and
   channels; a pass once dropped one agent's code). `research_questions/society/` is separate from the 4-agent engine,
@@ -490,11 +516,9 @@ so always use fresh experiment IDs.
 **Git:** the user commits and pushes themselves (never push; stage by name). Commits: `77850e8` (2026-11-20 work),
 `645e246` (haze society work to about 2026-11-25). On 2026-11-27 the user committed and pushed the rest of the haze
 work through HS6 runs 4-5 and the seven-dimension summary (see `git log` for the hash); check `git status` for anything
-newer. Since `a584d45` (HS8 build), the following was not yet committed as of 2026-12-06:
-- modified: `CLAUDE.md`, `haze_hs8_scoring_rules.md`, `tools/haze_labeller.py` (adds the `d=` folder override);
-- new: `haze_hs8_results_summary.md`, `tools/haze_hs8_score.py`, `tools/haze_hs8_runs_table.py`;
-- new output folders: `society-hs8-pilot1`, `-e2e2`, `-e2e3`, `hs8-score-pilot1`, `-e2e2`, `-e2e3` and
-  `hs8-summary-3runs`.
+newer. The HS8 runs, scores and 3-run summary were committed by the user on 2026-12-06 (`09ba298`, then `1e2cc1c`).
+Not yet committed after that: `CLAUDE.md`, `haze_hs8_results_summary.md` (the new charts section),
+`tools/haze_hs8_plots.py`, `figures/hs8/` and `figures/hs8_data/`.
 
 **Background reading already done** (summaries in the log, "Wenxuan Zhang papers"): *Beyond Alignment* (explicit
 culture prompts never reach human value diversity; interaction reduces it), *Multilingual Agent-Based World Modeling*

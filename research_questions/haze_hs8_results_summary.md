@@ -13,6 +13,7 @@
   transcript.
 - Scores are in `outputs/hs8-score-<run>/`, with my hand check in `check.md`. Tables come from
   `outputs/hs8-summary-3runs/tables.md` (script `tools/haze_hs8_runs_table.py`, which reproduces the pilot's values).
+  Charts are in `figures/hs8/` (script `tools/haze_hs8_plots.py`).
 
 **Cost:**
 
@@ -44,6 +45,89 @@
 - Blamed and Wanted count a category as present in a round at 10% of posts; the simulated side also needs at least 2
   posts.
 - Three runs show what repeats; they are too few for rates.
+
+## Charts: simulated vs real, round by round
+
+Drawn by `tools/haze_hs8_plots.py --scores hs8-score-pilot1 hs8-score-e2e2 hs8-score-e2e3 --out figures/hs8`.
+- The values are the same as in the tables below.
+- Blue is simulated (the mean of 3 runs); orange is real (YouTube comments).
+- A hollow blue marker means fewer than 10 simulated posts in that round.
+- MY, ID and SG share one y-scale per dimension; Brunei has its own.
+- The values behind every chart are CSV files in `figures/hs8_data/` (`lines.csv`, `blamed.csv`, `did.csv`; run1 =
+  pilot; in `lines.csv`, `POOL` = all MY/ID/SG posts together, `AVG` = plain mean of the SG, MY and ID values), written by the same script with `--data-only`.
+
+### Feelings, all countries pooled (MY, ID, SG)
+
+![Pooled lines](figures/hs8/lines_overall.png)
+
+- **Anger:** simulated is below real in every round (11-29% against 37-49%). Both rise at R7-R9 ("oxygen", then
+  16 Oct). Real anger rises again at R17; simulated anger does not.
+- **Worry:** simulated is above real in every round. It peaks at R3 (the deaths, 54%) and falls to 10% by R17. Real
+  worry stays at 3-14%.
+- **Relief:** simulated jumps at R13 (13%) and R17 (43%), when rain is in the news. Real relief stays at 3% or less.
+- **Hostility:** the simulated line is flat at 0-2%. Real hostility is 6-23%, peaking at R3 and rising again from
+  R11 to R17.
+- **Support:** one simulated spike at R3 (12%): condolences to Indonesia after the four deaths. Real support is 5% or
+  less.
+
+### Feelings by country
+
+![Singapore](figures/hs8/lines_SG.png)
+![Malaysia](figures/hs8/lines_MY.png)
+![Indonesia](figures/hs8/lines_ID.png)
+![Brunei (control)](figures/hs8/lines_BN.png)
+
+- **Singapore:** the furthest apart on anger. Simulated anger falls to 0% from R13, while real anger climbs to 45%.
+  Simulated relief reaches 40% at R13 and 54% at R17.
+- **Malaysia:** the closest on anger. The lines are close at R9 (39% against 42%) and at R13-R15 (simulated is higher at
+  R13: 37% against 29%). Real is much higher at the start (47-60% against 12-19%) and at R11 (49% against 28%). Real hostility is the highest of any country (10-37%);
+  simulated hostility is 0% in every round.
+- **Indonesia:** real anger rises to 57% at R17; simulated anger falls back to 23%. The only simulated hostility is at
+  R13 and R17 (2-6%), from Fajar in run 2.
+- **Brunei (control):** compared with the pooled MY/SG/ID line, as fixed before the runs. Anger and hostility stay
+  low (anger 17% or less, hostility 0%). Relief rises from R7 as Brunei's air clears. Most points are hollow: Brunei has only 3 agents, and there are no
+  posts at R13-R15.
+
+### Who is blamed: one-to-one by round
+
+Each cell is a country, a round and a category. Top half: real has it at 10% or more. Bottom half: the number of runs
+in which the simulation has it. Cells are summed over the 3 runs: a hit means both sides have it, a miss means real
+only, and a false alarm means simulated only. Brunei has no real line, so it has no blame chart.
+
+![Blamed, Singapore](figures/hs8/blamed_SG.png)
+![Blamed, Malaysia](figures/hs8/blamed_MY.png)
+![Blamed, Indonesia](figures/hs8/blamed_ID.png)
+
+- **Singapore** (hits 6, misses 39, false alarms 15):
+  - Real Singaporeans blame the Indonesian government in 8 of 9 rounds; the simulation never does.
+  - The simulation blames companies instead. "Other companies" matches real at R7-R11.
+- **Malaysia** (hits 1, misses 44, false alarms 35), the worst match:
+  - Real Malaysians blame the Indonesian government (7 of 9 rounds) and Indonesians as a people (5 of 9).
+  - Simulated Malaysians blame their own government (8 of 9 rounds, in at least one run) and companies.
+- **Indonesia** (hits 19, misses 23, false alarms 22), the best match:
+  - Both sides blame their own government. Real does so in all 9 rounds; simulated does in R5-R15 (in all 3 runs
+    only at R7, "oxygen").
+  - The simulation blames companies in every round; real does in 4 rounds.
+
+### What people did: the 12 real events, one-to-one
+
+Top half: the real window. Bottom half: the round in which each run first did it.
+
+![Did, the 12 events](figures/hs8/did_events.png)
+
+- **Matched in all 3 runs:**
+  - MY MPs' law call, but early (R1-R5 against a real R7-R11);
+  - the SG campaign, early (R1-R5 against R9);
+  - SG masks, on time or one round late, all borderline;
+  - "oxygen" criticised on time, never mocked.
+- **ID lawsuit:** 2 yes and 1 partly, on time or one round late.
+- **Never, in any run:**
+  - the MY boycott of Indonesian products;
+  - the MY NGO march;
+  - Indonesian street protests.
+- **Indonesian apologies:** one partly ("embarrassing"), never an apology.
+
+Wanted has no one-to-one chart: its by-round tables are in section 5.
 
 ## 1. Overall (Malaysia, Indonesia, Singapore)
 
